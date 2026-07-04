@@ -28,31 +28,48 @@ html{font-size:15px}
 body{font-family:var(--font);background:var(--paper);color:var(--text);line-height:1.45}
 button{font-family:var(--font)}
 input,select,textarea{font-family:var(--font);font-size:.9rem}
+a{color:var(--accent)}
+
+/* ---------- Login ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0B1E3A 0%,#16365F 55%,#1D4E89 100%);padding:1rem}
+.login-card{background:#fff;border-radius:16px;padding:1.9rem 1.8rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login-card .lg{display:flex;justify-content:center;margin-bottom:.5rem}
+.login-card .lg img{height:42px}
+.login-card h2{text-align:center;font-size:1rem;color:var(--ink)}
+.login-card .lsub{text-align:center;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:600;margin-bottom:1.2rem}
+.login-card .set-row{margin-bottom:.85rem}
+.login-err{color:var(--bad-fg);font-size:.8rem;font-weight:600;text-align:center;min-height:1.1rem;margin-bottom:.5rem}
+.login-foot{margin-top:1rem;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.5}
 
 /* ---------- Top bar ---------- */
-.topbar{background:var(--surface);border-bottom:1px solid var(--line);padding:.7rem 1.4rem;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:40}
-.topbar img{height:34px;width:auto;display:block}
-.brand h1{font-size:1.02rem;font-weight:700;color:var(--ink);letter-spacing:.01em;line-height:1.15}
-.brand .sub{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);padding:.6rem 1.4rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:40;flex-wrap:wrap}
+.topbar img{height:32px;width:auto;display:block}
+.brand h1{font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:.01em;line-height:1.15}
+.brand .sub{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
 .topbar .spacer{flex:1}
-.save-state{font-size:.75rem;color:var(--muted);min-width:64px;text-align:right}
+.save-state{font-size:.73rem;color:var(--muted);min-width:56px;text-align:right}
 .save-state.on{color:var(--ok-fg)}
+.uchip{text-align:right;line-height:1.15;margin-right:.2rem}
+.uchip .un{font-size:.8rem;font-weight:700;color:var(--ink)}
+.uchip .ur{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 
 /* ---------- Tabs ---------- */
 .tabs{background:var(--ink);padding:0 1.4rem;display:flex;gap:.2rem;overflow-x:auto}
-.tabs button{background:none;border:none;color:#B7C4D8;padding:.72rem 1rem .62rem;font-size:.86rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;letter-spacing:.02em}
+.tabs button{background:none;border:none;color:#B7C4D8;padding:.7rem 1rem .6rem;font-size:.85rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;letter-spacing:.02em}
 .tabs button:hover{color:#fff}
 .tabs button.active{color:#fff;border-bottom-color:var(--accent-2)}
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.tbadge{background:#E2574C;color:#fff;border-radius:999px;padding:.05rem .45rem;font-size:.66rem;font-weight:700;margin-left:.35rem;vertical-align:1px}
 
 /* ---------- Layout ---------- */
 main{max-width:1280px;margin:0 auto;padding:1.3rem 1.4rem 3rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.card .card-h{padding:.8rem 1rem .6rem;border-bottom:1px solid var(--line)}
-.card .card-h h3{font-size:.8rem;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}
+.card .card-h{padding:.8rem 1rem .6rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.7rem}
+.card .card-h h3{font-size:.8rem;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.1em;flex:1}
 .card .card-b{padding:1rem}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+.banner{background:var(--warn-bg);color:var(--warn-fg);border:1px solid #E8D48A;border-radius:10px;padding:.6rem .9rem;font-size:.83rem;font-weight:600;margin-bottom:1rem}
 
 /* ---------- KPI ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.7rem;margin-bottom:1rem}
@@ -62,8 +79,7 @@ main{max-width:1280px;margin:0 auto;padding:1.3rem 1.4rem 3rem}
 .kpi.alert .n{color:var(--bad-fg)}
 .kpi.good .n{color:var(--ok-fg)}
 
-/* ---------- Split bar (signature) ---------- */
-.split-wrap{margin-top:.2rem}
+/* ---------- Split bar ---------- */
 .split-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .split-bar .seg{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;min-width:0}
 .seg.cust{background:var(--cust-fg);color:#fff}
@@ -74,27 +90,23 @@ main{max-width:1280px;margin:0 auto;padding:1.3rem 1.4rem 3rem}
 .split-legend .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
 .dot.cust{background:var(--cust-fg)}.dot.ours{background:var(--ours-fg)}.dot.third{background:var(--third-fg)}
 
-/* ---------- Status bars ---------- */
+/* ---------- Status bars / attention ---------- */
 .hbar{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:.6rem;margin-bottom:.5rem;font-size:.8rem}
 .hbar .lab{color:var(--muted);font-weight:600;text-align:right}
 .hbar .trk{background:var(--neutral-bg);border-radius:6px;height:12px;overflow:hidden}
 .hbar .fil{height:100%;border-radius:6px;background:var(--accent-2)}
 .hbar .cnt{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* ---------- Attention list ---------- */
 .att{list-style:none}
 .att li{display:flex;gap:.7rem;align-items:baseline;padding:.5rem 0;border-bottom:1px dashed var(--line);font-size:.85rem}
 .att li:last-child{border-bottom:none}
 .att .what{flex:1}
 .att .what .sub{display:block}
 
-/* ---------- Toolbar ---------- */
+/* ---------- Toolbar / fields / buttons ---------- */
 .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.9rem}
 .toolbar input[type=search]{flex:1;min-width:180px}
 .toolbar .spacer{flex:1}
-
-/* ---------- Fields ---------- */
-input[type=text],input[type=search],input[type=date],input[type=number],select,textarea{
+input[type=text],input[type=search],input[type=date],input[type=number],input[type=password],input[type=email],select,textarea{
   border:1px solid var(--line);border-radius:8px;padding:.48rem .6rem;background:#fff;color:var(--text);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-2);outline-offset:0;border-color:var(--accent-2)}
 textarea{resize:vertical;min-height:64px}
@@ -102,23 +114,29 @@ label.f{display:block;font-size:.72rem;font-weight:700;color:var(--muted);text-t
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 .fgrid .full{grid-column:1/-1}
 @media(max-width:640px){.fgrid{grid-template-columns:1fr}}
-
-/* ---------- Buttons ---------- */
+.chk{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;color:var(--text)}
+.chk input{width:auto}
 .btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:.48rem .9rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer}
 .btn:hover{border-color:var(--accent-2);color:var(--accent)}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+.btn-ghost{border-color:transparent;background:none;color:var(--muted)}
+.btn-ghost:hover{background:var(--neutral-bg);color:var(--ink);border-color:transparent}
 .btn-danger{color:var(--bad-fg)}
 .btn-danger:hover{border-color:var(--bad-fg);color:var(--bad-fg)}
-.btn-mini{border:none;background:none;color:var(--accent);font-size:.78rem;font-weight:700;cursor:pointer;padding:.15rem .3rem;border-radius:5px}
+.btn-mini{border:none;background:none;color:var(--accent);font-size:.78rem;font-weight:700;cursor:pointer;padding:.15rem .3rem;border-radius:5px;white-space:nowrap}
 .btn-mini:hover{background:var(--info-bg)}
 .btn-mini.danger{color:var(--bad-fg)}
 .btn-mini.danger:hover{background:var(--bad-bg)}
+.btn-mini.ok{color:var(--ok-fg)}
+.btn-mini.ok:hover{background:var(--ok-bg)}
 button:focus-visible{outline:2px solid var(--accent-2);outline-offset:1px}
+.btn-block{width:100%}
 
 /* ---------- Table ---------- */
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
-table.tbl{width:100%;border-collapse:collapse;font-size:.83rem;min-width:980px}
+table.tbl{width:100%;border-collapse:collapse;font-size:.83rem;min-width:900px}
+table.tbl.compact{min-width:640px}
 .tbl thead th{background:var(--ink);color:#fff;text-align:left;padding:.6rem .7rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;position:sticky;top:0}
 .tbl tbody td{padding:.58rem .7rem;border-top:1px solid var(--line);vertical-align:top}
 .tbl tbody tr:hover{background:#F6F9FD}
@@ -127,8 +145,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.83rem;min-width:980px}
 .tbl .strong{font-weight:600;color:var(--ink)}
 .tbl .nowrap{white-space:nowrap}
 .tbl .empty{text-align:center;color:var(--muted);padding:1.6rem}
+.teamtags{margin-top:.15rem}
+.teamtags .pill{margin:0 .25rem .2rem 0}
 
-/* ---------- Pills ---------- */
+/* ---------- Pills / progress ---------- */
 .pill{display:inline-block;padding:.16rem .55rem;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
 .pill.ok{background:var(--ok-bg);color:var(--ok-fg)}
 .pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
@@ -139,27 +159,24 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.83rem;min-width:980px}
 .pill.ours{background:var(--ours-bg);color:var(--ours-fg)}
 .pill.third{background:var(--third-bg);color:var(--third-fg)}
 .pill.line{background:none;border:1px solid currentColor;padding:.12rem .5rem}
-
-/* ---------- Progress ---------- */
 .prog{background:var(--neutral-bg);border-radius:6px;height:10px;min-width:80px;overflow:hidden}
 .prog span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:6px}
 .prog-cell{display:flex;align-items:center;gap:.5rem}
 .prog-cell .pct{font-size:.76rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 
-/* ---------- Modal ---------- */
+/* ---------- Modal / settings / toast ---------- */
 #modal-root{position:fixed;inset:0;display:none;z-index:100}
 #modal-root.open{display:block}
 .overlay{position:absolute;inset:0;background:rgba(11,30,58,.45)}
 .modal{position:relative;max-width:720px;margin:4vh auto;background:#fff;border-radius:14px;box-shadow:0 18px 60px rgba(11,30,58,.35);max-height:92vh;display:flex;flex-direction:column}
+.modal.narrow{max-width:440px}
 .modal .m-h{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;align-items:center}
 .modal .m-h h2{font-size:1rem;color:var(--ink)}
 .modal .m-h .x{margin-left:auto;border:none;background:none;font-size:1.25rem;color:var(--muted);cursor:pointer;line-height:1;padding:.2rem .4rem;border-radius:6px}
 .modal .m-h .x:hover{background:var(--neutral-bg);color:var(--ink)}
 .modal .m-b{padding:1.1rem 1.2rem;overflow-y:auto}
-.modal .m-f{padding: .9rem 1.2rem;border-top:1px solid var(--line);display:flex;gap:.6rem;justify-content:flex-end}
+.modal .m-f{padding:.9rem 1.2rem;border-top:1px solid var(--line);display:flex;gap:.6rem;justify-content:flex-end}
 @media(max-width:760px){.modal{margin:0;max-width:none;height:100%;max-height:none;border-radius:0}}
-
-/* ---------- Settings ---------- */
 .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
 @media(max-width:860px){.set-grid{grid-template-columns:1fr}}
 .logo-prev{background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:1rem;display:flex;justify-content:center;margin-bottom:.7rem}
@@ -168,18 +185,16 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.83rem;min-width:980px}
 .set-row{margin-bottom:.9rem}
 input[type=color]{width:52px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
 .color-row{display:flex;align-items:center;gap:.7rem}
-
-/* ---------- Toast ---------- */
-#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:200;box-shadow:var(--shadow)}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:200;box-shadow:var(--shadow);max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 
-/* ---------- Print report ---------- */
+/* ---------- Print ---------- */
 #print-report{display:none}
 @media print{
   @page{size:A4 landscape;margin:11mm}
   body{background:#fff}
-  .app,#toast,#modal-root{display:none!important}
+  #app-root,#toast,#modal-root{display:none!important}
   #print-report{display:block;font-size:9.5pt;color:#111}
   #print-report *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .r-head{display:flex;align-items:center;gap:14px;border-bottom:3px solid #0B1E3A;padding-bottom:8px;margin-bottom:12px}
@@ -206,57 +221,52 @@ input[type=color]{width:52px;height:34px;padding:2px;border:1px solid var(--line
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <img id="brandLogo" src="" alt="Company logo">
-    <div class="brand">
-      <h1 id="brandName">Securic Systems</h1>
-      <div class="sub">Project &amp; Support Tracker</div>
-    </div>
-    <div class="spacer"></div>
-    <span class="save-state" id="saveState"></span>
-    <button class="btn btn-primary" id="btnPdf" title="Print / save the full status report as PDF">Export PDF Report</button>
-  </header>
-  <nav class="tabs" id="tabs">
-    <button data-view="dashboard" class="active">Dashboard</button>
-    <button data-view="projects">Projects</button>
-    <button data-view="issues">Issue Log</button>
-    <button data-view="settings">Settings</button>
-  </nav>
-  <main id="view"></main>
-</div>
-
+<div id="app-root"></div>
 <div id="modal-root"></div>
 <div id="toast"></div>
 <div id="print-report"></div>
 <datalist id="dl-team"></datalist>
+<datalist id="dl-clients"></datalist>
 
 <script>
 'use strict';
-/* ================= Constants & defaults ================= */
+/* ================= Constants ================= */
 const KEY = 'securic-tracker-v1';
+const SKEY = 'securic-session-v1';
 const DEFAULT_LOGO = 'data:image/png;base64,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';
 const PROJ_STATUS = ['Not Started','In Progress','On Hold','Completed','Cancelled'];
 const ISSUE_STATUS = ['Open','In Progress','Resolved','Closed'];
 const SIDES = ['Customer Side','Securic Side','Third Party'];
 const PRIORITIES = ['Critical','High','Medium','Low'];
+const ROLES = ['Admin','Editor','Viewer'];
 
 const DEFAULT_SETTINGS = {
-  company: 'Securic Systems',
-  logo: '',                 // '' = use DEFAULT_LOGO
-  accent: '#1D4E89',
-  phases: ['Requirement Gathering','Planning','Implementation','Testing / UAT','Deployment','Support / Maintenance','Closed'],
-  team: ['Ahmed Khan','Fatima Noor','Usman Tariq','Ali Hassan','Bilal Raza','Hassan Ali','Zainab Malik']
+  company:'Securic Systems', logo:'', accent:'#1D4E89',
+  phases:['Requirement Gathering','Planning','Implementation','Testing / UAT','Deployment','Support / Maintenance','Closed'],
+  team:['Ahmed Khan','Fatima Noor','Usman Tariq','Ali Hassan','Bilal Raza','Hassan Ali','Zainab Malik'],
+  alertRecipients:'', alertOnProject:true, alertOnCritical:true, alertOnRequest:true,
+  ejService:'', ejTemplate:'', ejKey:''
 };
-
+const SAMPLE_TEAMS = [
+ {id:'TM-001', name:'Network & Infrastructure', lead:'', desc:'Firewalls, servers, networking'},
+ {id:'TM-002', name:'Surveillance & Access', lead:'', desc:'CCTV, access control, alarms'},
+ {id:'TM-003', name:'Support & Maintenance', lead:'', desc:'AMC contracts and client support'}
+];
+const SAMPLE_CLIENTS = [
+ {id:'CL-001',name:'Alpha Bank Ltd',contact:'Imran Sheikh',phone:'0300-1111111',email:'it@alphabank.example',address:'I.I. Chundrigar Road, Karachi',coords:'24.8467, 67.0311',notes:'Main branch + 2 sub-branches'},
+ {id:'CL-002',name:'Metro Mart',contact:'Sara Ahmed',phone:'0301-2222222',email:'admin@metromart.example',address:'Shahrah-e-Faisal, Karachi',coords:'24.8918, 67.0722',notes:''},
+ {id:'CL-003',name:'City Hospital',contact:'Dr. Naveed',phone:'0302-3333333',email:'admin@cityhospital.example',address:'Clifton Block 5, Karachi',coords:'24.8722, 67.0507',notes:'24/7 site — coordinate visits with admin office'},
+ {id:'CL-004',name:'Sunrise School',contact:'Mrs. Khan',phone:'0303-4444444',email:'office@sunriseschool.example',address:'Gulshan-e-Iqbal, Karachi',coords:'24.9187, 67.0972',notes:''},
+ {id:'CL-005',name:'TechnoSoft Ltd',contact:'Faisal Raza',phone:'0304-5555555',email:'ops@technosoft.example',address:'DHA Phase 6, Karachi',coords:'24.8615, 67.0099',notes:''}
+];
 const SAMPLE_PROJECTS = [
- {id:'SS-P001',name:'Firewall Deployment',client:'Alpha Bank Ltd',type:'New',priority:'Critical',lead:'Ahmed Khan',team:'Bilal, Usman',start:'2026-06-01',target:'2026-07-25',actual:'',phase:'Implementation',status:'In Progress',progress:60,issue:'Firewall license activation delayed',issueSide:'Third Party',remarks:'Vendor follow-up daily'},
- {id:'SS-P002',name:'Network Infrastructure Setup',client:'Metro Mart',type:'New',priority:'High',lead:'Fatima Noor',team:'Ali, Zain',start:'2026-06-10',target:'2026-08-05',actual:'',phase:'Planning',status:'In Progress',progress:35,issue:'Server room access not provided by client',issueSide:'Customer Side',remarks:'Escalated to client admin'},
- {id:'SS-P003',name:'CCTV Surveillance System',client:'City Hospital',type:'Ongoing',priority:'High',lead:'Usman Tariq',team:'Hassan, Bilal',start:'2026-04-15',target:'2026-06-30',actual:'',phase:'Testing / UAT',status:'In Progress',progress:85,issue:'Final camera testing pending',issueSide:'Securic Side',remarks:'Engineer visit scheduled'},
- {id:'SS-P004',name:'Annual IT Support Contract',client:'Sunrise School',type:'Ongoing',priority:'Medium',lead:'Ali Hassan',team:'Zainab',start:'2026-01-05',target:'2026-12-31',actual:'',phase:'Support / Maintenance',status:'In Progress',progress:50,issue:'Internet bandwidth issue at client site',issueSide:'Customer Side',remarks:'ISP complaint filed by client'},
- {id:'SS-P005',name:'Access Control System',client:'TechnoSoft Ltd',type:'New',priority:'Medium',lead:'Bilal Raza',team:'Ahmed, Fatima',start:'2026-05-20',target:'2026-07-15',actual:'',phase:'Implementation',status:'On Hold',progress:45,issue:'Client changing zone requirements',issueSide:'Customer Side',remarks:'Waiting for revised requirements'},
- {id:'SS-P006',name:'Server Migration',client:'Alpha Bank Ltd',type:'New',priority:'High',lead:'Hassan Ali',team:'Usman',start:'2026-03-01',target:'2026-05-15',actual:'2026-05-12',phase:'Closed',status:'Completed',progress:100,issue:'',issueSide:'No Issue',remarks:'Delivered before deadline'},
- {id:'SS-P007',name:'Antivirus Rollout',client:'Metro Mart',type:'Ongoing',priority:'Low',lead:'Zainab Malik',team:'Ali',start:'2026-07-10',target:'2026-08-10',actual:'',phase:'Requirement Gathering',status:'Not Started',progress:0,issue:'',issueSide:'No Issue',remarks:''}
+ {id:'SS-P001',name:'Firewall Deployment',client:'Alpha Bank Ltd',type:'New',priority:'Critical',lead:'Ahmed Khan',team:'Bilal, Usman',assignedTeams:['TM-001'],start:'2026-06-01',target:'2026-07-25',actual:'',phase:'Implementation',status:'In Progress',progress:60,issue:'Firewall license activation delayed',issueSide:'Third Party',remarks:'Vendor follow-up daily'},
+ {id:'SS-P002',name:'Network Infrastructure Setup',client:'Metro Mart',type:'New',priority:'High',lead:'Fatima Noor',team:'Ali, Zain',assignedTeams:['TM-001'],start:'2026-06-10',target:'2026-08-05',actual:'',phase:'Planning',status:'In Progress',progress:35,issue:'Server room access not provided by client',issueSide:'Customer Side',remarks:'Escalated to client admin'},
+ {id:'SS-P003',name:'CCTV Surveillance System',client:'City Hospital',type:'Ongoing',priority:'High',lead:'Usman Tariq',team:'Hassan, Bilal',assignedTeams:['TM-002'],start:'2026-04-15',target:'2026-06-30',actual:'',phase:'Testing / UAT',status:'In Progress',progress:85,issue:'Final camera testing pending',issueSide:'Securic Side',remarks:'Engineer visit scheduled'},
+ {id:'SS-P004',name:'Annual IT Support Contract',client:'Sunrise School',type:'Ongoing',priority:'Medium',lead:'Ali Hassan',team:'Zainab',assignedTeams:['TM-003'],start:'2026-01-05',target:'2026-12-31',actual:'',phase:'Support / Maintenance',status:'In Progress',progress:50,issue:'Internet bandwidth issue at client site',issueSide:'Customer Side',remarks:'ISP complaint filed by client'},
+ {id:'SS-P005',name:'Access Control System',client:'TechnoSoft Ltd',type:'New',priority:'Medium',lead:'Bilal Raza',team:'Ahmed, Fatima',assignedTeams:['TM-002'],start:'2026-05-20',target:'2026-07-15',actual:'',phase:'Implementation',status:'On Hold',progress:45,issue:'Client changing zone requirements',issueSide:'Customer Side',remarks:'Waiting for revised requirements'},
+ {id:'SS-P006',name:'Server Migration',client:'Alpha Bank Ltd',type:'New',priority:'High',lead:'Hassan Ali',team:'Usman',assignedTeams:[],start:'2026-03-01',target:'2026-05-15',actual:'2026-05-12',phase:'Closed',status:'Completed',progress:100,issue:'',issueSide:'No Issue',remarks:'Delivered before deadline'},
+ {id:'SS-P007',name:'Antivirus Rollout',client:'Metro Mart',type:'Ongoing',priority:'Low',lead:'Zainab Malik',team:'Ali',assignedTeams:[],start:'2026-07-10',target:'2026-08-10',actual:'',phase:'Requirement Gathering',status:'Not Started',progress:0,issue:'',issueSide:'No Issue',remarks:''}
 ];
 const SAMPLE_ISSUES = [
  {id:'ISS-001',projectId:'SS-P002',desc:'Server room access not provided by client',reported:'2026-06-20',reportedBy:'Fatima Noor',side:'Customer Side',severity:'High',assigned:'Ali Hassan',status:'Open',resolved:'',resolution:'Follow-up email sent to client admin'},
@@ -266,45 +276,54 @@ const SAMPLE_ISSUES = [
  {id:'ISS-005',projectId:'SS-P003',desc:'Deployment engineer on leave, testing delayed',reported:'2026-06-22',reportedBy:'Usman Tariq',side:'Securic Side',severity:'Low',assigned:'Usman Tariq',status:'Resolved',resolved:'2026-06-29',resolution:'Backup engineer assigned'},
  {id:'ISS-006',projectId:'SS-P004',desc:'Internet bandwidth issue at client site',reported:'2026-07-01',reportedBy:'Ali Hassan',side:'Customer Side',severity:'High',assigned:'Zainab Malik',status:'Open',resolved:'',resolution:'Client filing complaint with ISP'}
 ];
-
 function defaults(){
   return { settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+           users: [], teams: JSON.parse(JSON.stringify(SAMPLE_TEAMS)),
+           clients: JSON.parse(JSON.stringify(SAMPLE_CLIENTS)),
            projects: JSON.parse(JSON.stringify(SAMPLE_PROJECTS)),
-           issues: JSON.parse(JSON.stringify(SAMPLE_ISSUES)) };
+           issues: JSON.parse(JSON.stringify(SAMPLE_ISSUES)),
+           requests: [], activity: [] };
 }
 
-/* ================= Storage (Claude artifact -> browser -> memory) ================= */
+/* ================= Storage adapter ================= */
 const mem = {};
-const store = {
-  async load(){
-    if (window.storage && typeof window.storage.get === 'function'){
-      try{ const r = await window.storage.get(KEY); if (r && r.value) return JSON.parse(r.value); }catch(e){}
-      return null;
-    }
-    try{ const v = localStorage.getItem(KEY); if (v) return JSON.parse(v); }catch(e){}
-    return mem[KEY] ? JSON.parse(mem[KEY]) : null;
-  },
-  async save(data){
-    const json = JSON.stringify(data);
-    if (window.storage && typeof window.storage.set === 'function'){
-      try{ await window.storage.set(KEY, json); return true; }catch(e){}
-    }
-    try{ localStorage.setItem(KEY, json); return true; }catch(e){}
-    mem[KEY] = json; return true;
+async function storeGet(key){
+  if (window.storage && typeof window.storage.get === 'function'){
+    try{ const r = await window.storage.get(key); if (r && r.value) return JSON.parse(r.value); }catch(e){}
+    return null;
   }
-};
+  try{ const v = localStorage.getItem(key); if (v) return JSON.parse(v); }catch(e){}
+  return mem[key] ? JSON.parse(mem[key]) : null;
+}
+async function storeSet(key, data){
+  const json = JSON.stringify(data);
+  if (window.storage && typeof window.storage.set === 'function'){
+    try{ await window.storage.set(key, json); return true; }catch(e){}
+  }
+  try{ localStorage.setItem(key, json); return true; }catch(e){}
+  mem[key] = json; return true;
+}
+async function storeDel(key){
+  if (window.storage && typeof window.storage.delete === 'function'){
+    try{ await window.storage.delete(key); return; }catch(e){}
+  }
+  try{ localStorage.removeItem(key); }catch(e){}
+  delete mem[key];
+}
 
 /* ================= State ================= */
 let state = defaults();
+let currentUser = null;
 let currentView = 'dashboard';
-const ui = { pq:'', pstatus:'', ptype:'', iq:'', istatus:'', iside:'', isev:'' };
+let DEF_HASH = '';
+const ui = { pq:'', pstatus:'', ptype:'', iq:'', istatus:'', iside:'', isev:'', cq:'', rstatus:'' };
 
 async function commit(rerender){
   const el = document.getElementById('saveState');
-  el.textContent = 'Saving…'; el.classList.remove('on');
-  await store.save(state);
-  el.textContent = 'Saved ✓'; el.classList.add('on');
-  setTimeout(()=>{ if(el.textContent==='Saved ✓') el.textContent=''; }, 2200);
+  if (el){ el.textContent = 'Saving…'; el.classList.remove('on'); }
+  await storeSet(KEY, state);
+  if (el){ el.textContent = 'Saved ✓'; el.classList.add('on');
+    setTimeout(()=>{ if(el.textContent==='Saved ✓') el.textContent=''; }, 2200); }
   if (rerender !== false) render();
 }
 
@@ -314,6 +333,7 @@ function todayISO(){ const t=new Date(); return t.getFullYear()+'-'+String(t.get
 function dnum(iso){ const p=String(iso).split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); }
 function diffDays(a,b){ return Math.round((dnum(a)-dnum(b))/86400000); }
 function fmtDate(iso){ if(!iso) return '—'; const d=new Date(dnum(iso)); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'2-digit',timeZone:'UTC'}); }
+function fmtTs(ts){ const d=new Date(ts); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
 function nextId(prefix, list, pad){
   let mx = 0;
   list.forEach(x=>{ const m = String(x.id||'').match(/(\d+)\s*$/); if(m) mx = Math.max(mx, parseInt(m[1],10)); });
@@ -331,7 +351,7 @@ function daysOpen(i){
   return Math.max(0, diffDays(end, i.reported));
 }
 function isOpenIssue(i){ return i.status==='Open' || i.status==='In Progress'; }
-const STATUS_PILL = {'Not Started':'neutral','In Progress':'info','On Hold':'warn','Completed':'ok','Cancelled':'neutral','Open':'bad','Resolved':'ok','Closed':'neutral'};
+const STATUS_PILL = {'Not Started':'neutral','In Progress':'info','On Hold':'warn','Completed':'ok','Cancelled':'neutral','Open':'bad','Resolved':'ok','Closed':'neutral','Pending':'warn','Approved':'ok','Rejected':'bad'};
 const SIDE_PILL = {'Customer Side':'cust','Securic Side':'ours','Third Party':'third','No Issue':'ok'};
 const PRIO_PILL = {'Critical':'bad','High':'bad','Medium':'warn','Low':'ok'};
 function pill(txt, cls, extra){ return '<span class="pill '+cls+(extra?' '+extra:'')+'">'+esc(txt)+'</span>'; }
@@ -342,35 +362,169 @@ function opts(arr, sel){ return arr.map(o=>'<option value="'+esc(o)+'"'+(o===sel
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200);
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 function projName(id){ const p = state.projects.find(x=>x.id===id); return p ? p.name : ''; }
+function teamById(id){ return state.teams.find(x=>x.id===id) || null; }
+function teamName(id){ const t = teamById(id); return t ? t.name : ''; }
+function userName(un){ const u = state.users.find(x=>x.u===un); return u ? u.name : (un||'—'); }
+function can(what){
+  if (!currentUser) return false;
+  if (what==='admin') return currentUser.role==='Admin';
+  if (what==='edit') return currentUser.role==='Admin' || currentUser.role==='Editor';
+  return true;
+}
+function canDecide(req){
+  if (!currentUser) return false;
+  if (currentUser.role==='Admin') return true;
+  const t = teamById(req.teamId);
+  return !!(t && t.lead && t.lead===currentUser.u);
+}
+function pendingCount(){ return state.requests.filter(r=>r.status==='Pending').length; }
+function log(a, d){
+  state.activity.push({ts:Date.now(), u:currentUser?currentUser.u:'system', a:a, d:d||''});
+  if (state.activity.length > 300) state.activity = state.activity.slice(-300);
+}
+
+/* ================= Password hashing ================= */
+async function sha256(text){
+  if (window.crypto && crypto.subtle){
+    try{
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join('');
+    }catch(e){}
+  }
+  let h1=5381, h2=52711;
+  for (let i=0;i<text.length;i++){ const c=text.charCodeAt(i); h1=(h1*33+c)>>>0; h2=(h2*31+c)>>>0; }
+  return 'fb-'+h1.toString(16)+h2.toString(16);
+}
+function hashPass(username, pass){ return sha256('securic|'+String(username).toLowerCase()+'|'+pass); }
 
 /* ================= Settings application ================= */
 function applySettings(){
   const s = state.settings;
-  document.getElementById('brandLogo').src = s.logo || DEFAULT_LOGO;
-  document.getElementById('brandName').textContent = s.company || 'Securic Systems';
   document.title = (s.company||'Securic Systems') + ' — Project Tracker';
   document.documentElement.style.setProperty('--accent', s.accent || '#1D4E89');
   document.getElementById('dl-team').innerHTML = (s.team||[]).map(t=>'<option value="'+esc(t)+'">').join('');
+  document.getElementById('dl-clients').innerHTML = (state.clients||[]).map(c=>'<option value="'+esc(c.name)+'">').join('');
 }
 
-/* ================= Router ================= */
+/* ================= Shell / router ================= */
+function renderShell(){
+  applySettings();
+  const root = document.getElementById('app-root');
+  if (!currentUser){ root.innerHTML = loginView(); bindLogin(); return; }
+  const pend = pendingCount();
+  const tabs = [
+    ['dashboard','Dashboard'],['projects','Projects'],['issues','Issue Log'],['clients','Clients'],
+    ['approvals','Approvals'+(pend?' <span class="tbadge">'+pend+'</span>':'')]
+  ];
+  if (can('admin')){ tabs.push(['admin','Admin']); tabs.push(['settings','Settings']); }
+  if (!tabs.some(t=>t[0]===currentView)) currentView = 'dashboard';
+  root.innerHTML = ''
+   + '<header class="topbar">'
+   +   '<img id="brandLogo" src="'+((state.settings.logo)||DEFAULT_LOGO)+'" alt="Company logo">'
+   +   '<div class="brand"><h1 id="brandName">'+esc(state.settings.company)+'</h1><div class="sub">Project &amp; Support Tracker</div></div>'
+   +   '<div class="spacer"></div>'
+   +   '<span class="save-state" id="saveState"></span>'
+   +   '<div class="uchip"><div class="un">'+esc(currentUser.name)+'</div><div class="ur">'+esc(currentUser.role)+'</div></div>'
+   +   '<button class="btn btn-ghost" id="btnPass" title="Change your password">Password</button>'
+   +   '<button class="btn btn-ghost" id="btnLogout">Logout</button>'
+   +   '<button class="btn" id="btnEmailReport" title="Email the status report">Email Report</button>'
+   +   '<button class="btn btn-primary" id="btnPdf">Export PDF</button>'
+   + '</header>'
+   + '<nav class="tabs" id="tabs">'+tabs.map(t=>'<button data-view="'+t[0]+'"'+(t[0]===currentView?' class="active"':'')+'>'+t[1]+'</button>').join('')+'</nav>'
+   + '<main id="view"></main>';
+  document.getElementById('tabs').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-view]'); if(!b) return;
+    currentView = b.dataset.view;
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active', x===b));
+    render();
+  });
+  document.getElementById('btnLogout').addEventListener('click', async ()=>{
+    log('Logout',''); await commit(false);
+    currentUser = null; await storeDel(SKEY); renderShell();
+  });
+  document.getElementById('btnPass').addEventListener('click', changePassModal);
+  document.getElementById('btnPdf').addEventListener('click', ()=>{
+    buildReport();
+    toast('Choose "Save as PDF" in the print dialog');
+    setTimeout(()=>window.print(), 350);
+  });
+  document.getElementById('btnEmailReport').addEventListener('click', ()=>{
+    sendEmail('Status Report — '+state.settings.company, buildReportText());
+  });
+  render();
+}
 function render(){
   applySettings();
-  const v = document.getElementById('view');
+  const v = document.getElementById('view'); if (!v) return;
   if (currentView==='dashboard') v.innerHTML = viewDashboard();
   else if (currentView==='projects'){ v.innerHTML = viewProjects(); bindProjects(); }
   else if (currentView==='issues'){ v.innerHTML = viewIssues(); bindIssues(); }
-  else { v.innerHTML = viewSettings(); bindSettings(); }
+  else if (currentView==='clients'){ v.innerHTML = viewClients(); bindClients(); }
+  else if (currentView==='approvals'){ v.innerHTML = viewApprovals(); bindApprovals(); }
+  else if (currentView==='admin' && can('admin')){ v.innerHTML = viewAdmin(); bindAdmin(); }
+  else if (currentView==='settings' && can('admin')){ v.innerHTML = viewSettings(); bindSettings(); }
+  else { currentView='dashboard'; v.innerHTML = viewDashboard(); }
+  if (currentView==='dashboard'){
+    const b = document.getElementById('btnEmailPending');
+    if (b) b.addEventListener('click', ()=>sendEmail('Pending Tasks & Overdue Items — '+state.settings.company, buildPendingText()));
+  }
 }
-document.getElementById('tabs').addEventListener('click', e=>{
-  const b = e.target.closest('button[data-view]'); if(!b) return;
-  currentView = b.dataset.view;
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active', x===b));
-  render();
-});
+
+/* ================= Login ================= */
+function loginView(){
+  return '<div class="login-wrap"><div class="login-card">'
+   + '<div class="lg"><img src="'+((state.settings.logo)||DEFAULT_LOGO)+'" alt="Logo"></div>'
+   + '<h2>'+esc(state.settings.company)+'</h2>'
+   + '<div class="lsub">Project &amp; Support Tracker</div>'
+   + '<div class="login-err" id="loginErr"></div>'
+   + '<div class="set-row"><label class="f">Username</label><input type="text" id="lgUser" autocomplete="username"></div>'
+   + '<div class="set-row"><label class="f">Password</label><input type="password" id="lgPass" autocomplete="current-password"></div>'
+   + '<button class="btn btn-primary btn-block" id="lgBtn">Sign in</button>'
+   + '<div class="login-foot">Authorized access only.<br>Contact your administrator for account access or password reset.</div>'
+   + '</div></div>';
+}
+function bindLogin(){
+  const doLogin = async ()=>{
+    const u = document.getElementById('lgUser').value.trim().toLowerCase();
+    const p = document.getElementById('lgPass').value;
+    const err = document.getElementById('loginErr');
+    if (!u || !p){ err.textContent = 'Please enter both username and password.'; return; }
+    const user = state.users.find(x=>x.u.toLowerCase()===u);
+    if (!user){ err.textContent = 'Invalid username or password.'; return; }
+    if (user.active===false){ err.textContent = 'This account is inactive. Contact your administrator.'; return; }
+    const h = await hashPass(user.u, p);
+    if (h !== user.hash){ err.textContent = 'Invalid username or password.'; return; }
+    currentUser = user;
+    await storeSet(SKEY, {u:user.u, ts:Date.now()});
+    log('Login','');
+    await commit(false);
+    renderShell();
+  };
+  document.getElementById('lgBtn').addEventListener('click', doLogin);
+  document.getElementById('lgPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  document.getElementById('lgUser').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('lgPass').focus(); });
+  document.getElementById('lgUser').focus();
+}
+function changePassModal(){
+  openModal('Change Password', ''
+   + '<div class="set-row"><label class="f">Current Password</label><input type="password" id="cp0"></div>'
+   + '<div class="set-row"><label class="f">New Password</label><input type="password" id="cp1"></div>'
+   + '<div class="set-row"><label class="f">Confirm New Password</label><input type="password" id="cp2"></div>',
+   async ()=>{
+     const v = x=>document.getElementById(x).value;
+     const cur = await hashPass(currentUser.u, v('cp0'));
+     if (cur !== currentUser.hash){ toast('Current password is incorrect'); return false; }
+     if (v('cp1').length < 4){ toast('New password must be at least 4 characters'); return false; }
+     if (v('cp1') !== v('cp2')){ toast('New passwords do not match'); return false; }
+     currentUser.hash = await hashPass(currentUser.u, v('cp1'));
+     log('Password changed','self');
+     commit(false); toast('Password updated');
+     return true;
+   }, true);
+}
 
 /* ================= Dashboard ================= */
 function stats(){
@@ -385,7 +539,8 @@ function stats(){
     avg: P.length ? Math.round(P.reduce((a,p)=>a+(+p.progress||0),0)/P.length) : 0,
     ti:I.length, oi:openI.length, ri:I.filter(i=>!isOpenIssue(i)).length,
     crit: I.filter(i=>i.severity==='Critical' && isOpenIssue(i)).length,
-    sc:side('Customer Side'), ss:side('Securic Side'), st:side('Third Party')
+    sc:side('Customer Side'), ss:side('Securic Side'), st:side('Third Party'),
+    pend: pendingCount()
   };
 }
 function viewDashboard(){
@@ -397,17 +552,16 @@ function viewDashboard(){
   const splitBar = openTot
     ? '<div class="split-bar">'+seg(s.sc,'cust','Customer Side')+seg(s.ss,'ours','Securic Side')+seg(s.st,'third','Third Party')+'</div>'
     : '<div class="split-bar"><div class="seg none">No open issues</div></div>';
-
   const hb = (lab,n,max)=>'<div class="hbar"><div class="lab">'+lab+'</div><div class="trk"><div class="fil" style="width:'+(max?Math.round(n/max*100):0)+'%"></div></div><div class="cnt">'+n+'</div></div>';
   const mx = Math.max(s.ns,s.ip,s.oh,s.done,1);
-
   const late = state.projects.filter(isOverdue);
   const hot = state.issues.filter(i=>isOpenIssue(i) && (i.severity==='Critical'||i.severity==='High'));
+  const pendReqs = state.requests.filter(r=>r.status==='Pending');
   let att = '';
   late.forEach(p=>{ att += '<li>'+pill('Overdue '+Math.abs(daysLeft(p))+'d','bad')+'<div class="what"><span class="strong">'+esc(p.name)+'</span><span class="sub">'+esc(p.client)+' · Lead: '+esc(p.lead||'—')+' · Target '+fmtDate(p.target)+'</span></div></li>'; });
-  hot.forEach(i=>{ att += '<li>'+pill(i.severity,'bad')+'<div class="what"><span class="strong">'+esc(i.desc)+'</span><span class="sub">'+esc(i.id)+' · '+esc(projName(i.projectId)||i.projectId)+' · '+esc(i.side)+' · Open '+daysOpen(i)+'d</span></div></li>'; });
-  if (!att) att = '<li><div class="what"><span class="strong">All clear.</span><span class="sub">No overdue projects or critical open issues right now.</span></div></li>';
-
+  hot.forEach(i=>{ att += '<li>'+pill(i.severity,'bad')+'<div class="what"><span class="strong">'+esc(i.desc)+'</span><span class="sub">'+esc(i.id)+' · '+esc(projName(i.projectId)||i.projectId)+' · '+esc(i.side)+' · Open '+daysOpen(i)+'d · Assigned: '+esc(i.assigned||'—')+'</span></div></li>'; });
+  pendReqs.forEach(r=>{ att += '<li>'+pill('Approval','warn')+'<div class="what"><span class="strong">'+esc(teamName(r.teamId)||'Team')+' requested for '+esc(projName(r.projectId)||r.projectId)+'</span><span class="sub">'+esc(r.id)+' · Requested by '+esc(userName(r.requestedBy))+' · '+fmtTs(r.requestedAt)+'</span></div></li>'; });
+  if (!att) att = '<li><div class="what"><span class="strong">All clear.</span><span class="sub">No overdue projects, critical issues, or pending approvals.</span></div></li>';
   return ''
   + '<div class="kpis">'
   +   kpi(s.total,'Total Projects') + kpi(s.nw,'New') + kpi(s.og,'Ongoing')
@@ -416,24 +570,29 @@ function viewDashboard(){
   + '</div>'
   + '<div class="grid-2" style="margin-bottom:1rem">'
   +   '<div class="card"><div class="card-h"><h3>Open blockers — responsibility split</h3></div><div class="card-b">'
-  +     '<div class="split-wrap">'+splitBar
+  +     splitBar
   +     '<div class="split-legend">'
   +       '<span><span class="dot cust"></span>Customer Side · '+s.sc+'</span>'
   +       '<span><span class="dot ours"></span>Securic Side · '+s.ss+'</span>'
   +       '<span><span class="dot third"></span>Third Party · '+s.st+'</span>'
-  +     '</div></div>'
+  +     '</div>'
   +     '<div class="kpis" style="margin:1rem 0 0">'
-  +        kpi(s.ti,'Total Issues')+kpi(s.oi,'Open',s.oi?'alert':'')+kpi(s.ri,'Resolved / Closed','good')+kpi(s.crit,'Critical Open',s.crit?'alert':'')
+  +        kpi(s.ti,'Total Issues')+kpi(s.oi,'Open',s.oi?'alert':'')+kpi(s.ri,'Resolved / Closed','good')+kpi(s.pend,'Pending Approvals',s.pend?'alert':'')
   +     '</div>'
   +   '</div></div>'
   +   '<div class="card"><div class="card-h"><h3>Projects by status</h3></div><div class="card-b">'
   +     hb('Not Started',s.ns,mx)+hb('In Progress',s.ip,mx)+hb('On Hold',s.oh,mx)+hb('Completed',s.done,mx)
   +   '</div></div>'
   + '</div>'
-  + '<div class="card"><div class="card-h"><h3>Needs attention</h3></div><div class="card-b"><ul class="att">'+att+'</ul></div></div>';
+  + '<div class="card"><div class="card-h"><h3>Needs attention</h3><button class="btn" id="btnEmailPending">Email pending list</button></div><div class="card-b"><ul class="att">'+att+'</ul></div></div>';
 }
 
-/* ================= Projects view ================= */
+/* ================= Projects ================= */
+function teamTags(p){
+  const ids = p.assignedTeams||[];
+  if (!ids.length) return '';
+  return '<span class="teamtags">'+ids.map(id=>pill(teamName(id)||id,'info')).join('')+'</span>';
+}
 function viewProjects(){
   return ''
   + '<div class="toolbar">'
@@ -441,10 +600,10 @@ function viewProjects(){
   +   '<select id="pstatus" style="width:auto"><option value="">All statuses</option>'+opts(PROJ_STATUS, ui.pstatus)+'</select>'
   +   '<select id="ptype" style="width:auto"><option value="">All types</option>'+opts(['New','Ongoing'], ui.ptype)+'</select>'
   +   '<div class="spacer"></div>'
-  +   '<button class="btn btn-primary" id="addProj">+ Add Project</button>'
+  +   (can('edit') ? '<button class="btn" id="reqTeamBtn">Request Team</button><button class="btn btn-primary" id="addProj">+ Add Project</button>' : '')
   + '</div>'
   + '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
-  +   '<th>ID</th><th>Project / Client</th><th>Type</th><th>Priority</th><th>Lead / Team</th><th>Timeline</th><th>Phase</th><th>Status</th><th>Progress</th><th>Issue Side</th><th></th>'
+  +   '<th>ID</th><th>Project / Client</th><th>Type</th><th>Priority</th><th>Lead / Teams</th><th>Timeline</th><th>Phase</th><th>Status</th><th>Progress</th><th>Issue Side</th><th></th>'
   + '</tr></thead><tbody id="pbody"></tbody></table></div>';
 }
 function projRow(p){
@@ -455,18 +614,19 @@ function projRow(p){
   else if (dl<0) dlPill = pill('Overdue '+Math.abs(dl)+'d','bad');
   else if (dl<=7) dlPill = pill(dl+'d left','warn');
   else dlPill = pill(dl+'d left','neutral');
+  const acts = can('edit') ? '<button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button>' : '';
   return '<tr data-id="'+esc(p.id)+'">'
   + '<td class="mono">'+esc(p.id)+'</td>'
   + '<td><span class="strong">'+esc(p.name)+'</span><span class="sub">'+esc(p.client||'—')+'</span></td>'
   + '<td>'+pill(p.type||'—', p.type==='New'?'info':'neutral')+'</td>'
   + '<td>'+prioPill(p.priority)+'</td>'
-  + '<td>'+esc(p.lead||'—')+(p.team?'<span class="sub">'+esc(p.team)+'</span>':'')+'</td>'
+  + '<td>'+esc(p.lead||'—')+(p.team?'<span class="sub">'+esc(p.team)+'</span>':'')+teamTags(p)+'</td>'
   + '<td class="nowrap">'+fmtDate(p.start)+' → '+fmtDate(p.target)+'<span class="sub">'+dlPill+'</span></td>'
   + '<td>'+esc(p.phase||'—')+'</td>'
   + '<td>'+statusPill(p.status)+'</td>'
   + '<td><div class="prog-cell"><div class="prog"><span style="width:'+(+p.progress||0)+'%"></span></div><span class="pct">'+(+p.progress||0)+'%</span></div></td>'
   + '<td>'+sidePill(p.issueSide)+(p.issue?'<span class="sub" title="'+esc(p.issue)+'">'+esc(p.issue)+'</span>':'')+'</td>'
-  + '<td class="nowrap"><button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button></td>'
+  + '<td class="nowrap">'+acts+'</td>'
   + '</tr>';
 }
 function fillProjects(){
@@ -477,7 +637,7 @@ function fillProjects(){
     if (q && !((p.name||'')+' '+(p.client||'')+' '+(p.lead||'')+' '+(p.team||'')+' '+(p.id||'')).toLowerCase().includes(q)) return false;
     return true;
   }).map(projRow).join('');
-  if (!rows) rows = '<tr><td colspan="11" class="empty">No projects match your filters. Use “+ Add Project” to create one.</td></tr>';
+  if (!rows) rows = '<tr><td colspan="11" class="empty">No projects match your filters.</td></tr>';
   document.getElementById('pbody').innerHTML = rows;
 }
 function bindProjects(){
@@ -485,33 +645,42 @@ function bindProjects(){
   document.getElementById('pq').addEventListener('input', e=>{ ui.pq=e.target.value; fillProjects(); });
   document.getElementById('pstatus').addEventListener('change', e=>{ ui.pstatus=e.target.value; fillProjects(); });
   document.getElementById('ptype').addEventListener('change', e=>{ ui.ptype=e.target.value; fillProjects(); });
-  document.getElementById('addProj').addEventListener('click', ()=>projectModal());
+  const add = document.getElementById('addProj');
+  if (add) add.addEventListener('click', ()=>projectModal());
+  const req = document.getElementById('reqTeamBtn');
+  if (req) req.addEventListener('click', ()=>requestModal());
   document.getElementById('pbody').addEventListener('click', e=>{
-    const b = e.target.closest('[data-act]'); if(!b) return;
+    const b = e.target.closest('[data-act]'); if(!b || !can('edit')) return;
     const id = b.closest('tr').dataset.id;
     if (b.dataset.act==='edit') projectModal(id);
     else deleteProject(id);
   });
 }
 function projectModal(id){
+  if (!can('edit')) return;
   const p = id ? state.projects.find(x=>x.id===id) : null;
   const isNew = !p;
-  const d = p || {id:nextId('SS-P', state.projects, 3), name:'', client:'', type:'New', priority:'Medium', lead:'', team:'', start:todayISO(), target:'', actual:'', phase:state.settings.phases[0]||'', status:'Not Started', progress:0, issue:'', issueSide:'No Issue', remarks:''};
+  const d = p || {id:nextId('SS-P', state.projects, 3), name:'', client:'', type:'New', priority:'Medium', lead:'', team:'', assignedTeams:[], start:todayISO(), target:'', actual:'', phase:state.settings.phases[0]||'', status:'Not Started', progress:0, issue:'', issueSide:'No Issue', remarks:''};
+  let curTeams = (d.assignedTeams||[]).slice();
   const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
-  openModal((isNew?'Add Project':'Edit Project')+' — <span class="mono" style="font-family:var(--mono)">'+esc(d.id)+'</span>', ''
+  const teamBlock = ()=> curTeams.length
+    ? curTeams.map(tid=>'<span class="pill info" style="margin:0 .3rem .3rem 0">'+esc(teamName(tid)||tid)+(can('admin')?' <button type="button" class="btn-mini danger" data-rmteam="'+esc(tid)+'" style="padding:0 .25rem" title="Remove team">×</button>':'')+'</span>').join('')
+    : '<span class="hint">None — teams are assigned through approval requests (Approvals tab).</span>';
+  openModal((isNew?'Add Project':'Edit Project')+' — <span style="font-family:var(--mono)">'+esc(d.id)+'</span>', ''
    + '<div class="fgrid">'
    + f('Project Name *','<input type="text" id="p-name" value="'+esc(d.name)+'">')
-   + f('Client Name','<input type="text" id="p-client" value="'+esc(d.client)+'">')
+   + f('Client','<input type="text" id="p-client" list="dl-clients" value="'+esc(d.client)+'" placeholder="Pick from Clients or type a new name">')
    + f('Type','<select id="p-type">'+opts(['New','Ongoing'], d.type)+'</select>')
    + f('Priority','<select id="p-priority">'+opts(PRIORITIES, d.priority)+'</select>')
    + f('Project Lead','<input type="text" id="p-lead" list="dl-team" value="'+esc(d.lead)+'">')
-   + f('Support Team','<input type="text" id="p-team" value="'+esc(d.team)+'" placeholder="Comma separated names">')
+   + f('Support Members','<input type="text" id="p-team" value="'+esc(d.team)+'" placeholder="Comma separated names">')
    + f('Start Date','<input type="date" id="p-start" value="'+esc(d.start)+'">')
    + f('Target End Date','<input type="date" id="p-target" value="'+esc(d.target)+'">')
    + f('Actual End Date','<input type="date" id="p-actual" value="'+esc(d.actual)+'">')
    + f('Current Phase','<select id="p-phase">'+opts(state.settings.phases, d.phase)+'</select>')
    + f('Status','<select id="p-status">'+opts(PROJ_STATUS, d.status)+'</select>')
    + f('Progress (%)','<input type="number" id="p-progress" min="0" max="100" value="'+(+d.progress||0)+'">')
+   + f('Assigned Teams','<div id="p-teams">'+teamBlock()+'</div>', true)
    + f('Current Issue / Blocker','<input type="text" id="p-issue" value="'+esc(d.issue)+'">', true)
    + f('Issue Side','<select id="p-side">'+opts(['No Issue'].concat(SIDES), d.issueSide)+'</select>')
    + f('Remarks','<input type="text" id="p-remarks" value="'+esc(d.remarks)+'">')
@@ -520,26 +689,39 @@ function projectModal(id){
      const v = x=>document.getElementById(x).value.trim();
      if (!v('p-name')){ toast('Project name is required'); return false; }
      const rec = { id:d.id, name:v('p-name'), client:v('p-client'), type:v('p-type'), priority:v('p-priority'),
-       lead:v('p-lead'), team:v('p-team'), start:v('p-start'), target:v('p-target'), actual:v('p-actual'),
+       lead:v('p-lead'), team:v('p-team'), assignedTeams:curTeams, start:v('p-start'), target:v('p-target'), actual:v('p-actual'),
        phase:v('p-phase'), status:v('p-status'), progress:Math.max(0,Math.min(100, parseInt(v('p-progress')||'0',10)||0)),
        issue:v('p-issue'), issueSide:v('p-side'), remarks:v('p-remarks') };
-     if (isNew) state.projects.push(rec);
-     else Object.assign(p, rec);
+     if (isNew){
+       state.projects.push(rec);
+       log('Project added', rec.id+' '+rec.name);
+       if (state.settings.alertOnProject) projectAlertEmail(rec);
+     } else {
+       Object.assign(p, rec);
+       log('Project updated', rec.id+' '+rec.name);
+     }
      commit(); toast(isNew?'Project added':'Project updated');
      return true;
    });
+  const tw = document.getElementById('p-teams');
+  if (tw) tw.addEventListener('click', e=>{
+    const b = e.target.closest('[data-rmteam]'); if(!b || !can('admin')) return;
+    curTeams = curTeams.filter(t=>t!==b.dataset.rmteam);
+    tw.innerHTML = teamBlock();
+  });
 }
 function deleteProject(id){
   const p = state.projects.find(x=>x.id===id); if(!p) return;
   const linked = state.issues.filter(i=>i.projectId===id).length;
-  const msg = 'Delete project "'+p.name+'"?' + (linked ? '\n\n'+linked+' linked issue(s) in the Issue Log will also be deleted.' : '');
+  const msg = 'Delete project "'+p.name+'"?' + (linked ? '\n\n'+linked+' linked issue(s) will also be deleted.' : '');
   if (!confirm(msg)) return;
   state.projects = state.projects.filter(x=>x.id!==id);
   state.issues = state.issues.filter(i=>i.projectId!==id);
+  log('Project deleted', id+' '+p.name);
   commit(); toast('Project deleted');
 }
 
-/* ================= Issues view ================= */
+/* ================= Issues ================= */
 function viewIssues(){
   return ''
   + '<div class="toolbar">'
@@ -548,7 +730,7 @@ function viewIssues(){
   +   '<select id="iside" style="width:auto"><option value="">All sides</option>'+opts(SIDES, ui.iside)+'</select>'
   +   '<select id="isev" style="width:auto"><option value="">All severities</option>'+opts(PRIORITIES, ui.isev)+'</select>'
   +   '<div class="spacer"></div>'
-  +   '<button class="btn btn-primary" id="addIssue">+ Log Issue</button>'
+  +   (can('edit') ? '<button class="btn btn-primary" id="addIssue">+ Log Issue</button>' : '')
   + '</div>'
   + '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
   +   '<th>ID</th><th>Issue / Project</th><th>Responsible Side</th><th>Severity</th><th>Assigned To</th><th>Reported</th><th>Status</th><th>Days Open</th><th>Resolution / Remarks</th><th></th>'
@@ -557,6 +739,7 @@ function viewIssues(){
 function issueRow(i){
   const dop = daysOpen(i);
   const stale = typeof dop==='number' && dop>14 && isOpenIssue(i);
+  const acts = can('edit') ? '<button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button>' : '';
   return '<tr data-id="'+esc(i.id)+'">'
   + '<td class="mono">'+esc(i.id)+'</td>'
   + '<td><span class="strong">'+esc(i.desc)+'</span><span class="sub">'+esc(i.projectId)+' · '+esc(projName(i.projectId)||'—')+' · By '+esc(i.reportedBy||'—')+'</span></td>'
@@ -567,7 +750,7 @@ function issueRow(i){
   + '<td>'+statusPill(i.status)+(i.resolved?'<span class="sub">'+fmtDate(i.resolved)+'</span>':'')+'</td>'
   + '<td>'+(dop==null?'—':(stale?pill(dop+'d','bad'):pill(dop+'d','neutral')))+'</td>'
   + '<td><span class="sub" style="max-width:220px" title="'+esc(i.resolution)+'">'+esc(i.resolution||'—')+'</span></td>'
-  + '<td class="nowrap"><button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button></td>'
+  + '<td class="nowrap">'+acts+'</td>'
   + '</tr>';
 }
 function fillIssues(){
@@ -579,7 +762,7 @@ function fillIssues(){
     if (q && !((i.desc||'')+' '+(i.projectId||'')+' '+projName(i.projectId)+' '+(i.assigned||'')+' '+(i.reportedBy||'')+' '+(i.id||'')).toLowerCase().includes(q)) return false;
     return true;
   }).map(issueRow).join('');
-  if (!rows) rows = '<tr><td colspan="10" class="empty">No issues match your filters. Use “+ Log Issue” to record one.</td></tr>';
+  if (!rows) rows = '<tr><td colspan="10" class="empty">No issues match your filters.</td></tr>';
   document.getElementById('ibody').innerHTML = rows;
 }
 function bindIssues(){
@@ -588,19 +771,21 @@ function bindIssues(){
   document.getElementById('istatus').addEventListener('change', e=>{ ui.istatus=e.target.value; fillIssues(); });
   document.getElementById('iside').addEventListener('change', e=>{ ui.iside=e.target.value; fillIssues(); });
   document.getElementById('isev').addEventListener('change', e=>{ ui.isev=e.target.value; fillIssues(); });
-  document.getElementById('addIssue').addEventListener('click', ()=>issueModal());
+  const add = document.getElementById('addIssue');
+  if (add) add.addEventListener('click', ()=>issueModal());
   document.getElementById('ibody').addEventListener('click', e=>{
-    const b = e.target.closest('[data-act]'); if(!b) return;
+    const b = e.target.closest('[data-act]'); if(!b || !can('edit')) return;
     const id = b.closest('tr').dataset.id;
     if (b.dataset.act==='edit') issueModal(id);
-    else { if(confirm('Delete this issue?')){ state.issues = state.issues.filter(x=>x.id!==id); commit(); toast('Issue deleted'); } }
+    else { if(confirm('Delete this issue?')){ const it=state.issues.find(x=>x.id===id); state.issues = state.issues.filter(x=>x.id!==id); log('Issue deleted', id+(it?' '+it.desc:'')); commit(); toast('Issue deleted'); } }
   });
 }
 function issueModal(id){
+  if (!can('edit')) return;
   if (!state.projects.length){ toast('Add a project first, then log issues against it'); return; }
   const i = id ? state.issues.find(x=>x.id===id) : null;
   const isNew = !i;
-  const d = i || {id:nextId('ISS-', state.issues, 3), projectId:state.projects[0].id, desc:'', reported:todayISO(), reportedBy:'', side:'Customer Side', severity:'Medium', assigned:'', status:'Open', resolved:'', resolution:''};
+  const d = i || {id:nextId('ISS-', state.issues, 3), projectId:state.projects[0].id, desc:'', reported:todayISO(), reportedBy:currentUser?currentUser.name:'', side:'Customer Side', severity:'Medium', assigned:'', status:'Open', resolved:'', resolution:''};
   const projOpts = state.projects.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===d.projectId?' selected':'')+'>'+esc(p.id+' — '+p.name)+'</option>').join('');
   const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
   openModal((isNew?'Log Issue':'Edit Issue')+' — <span style="font-family:var(--mono)">'+esc(d.id)+'</span>', ''
@@ -622,14 +807,366 @@ function issueModal(id){
      const rec = { id:d.id, projectId:v('i-project'), desc:v('i-desc'), reported:v('i-reported'), reportedBy:v('i-reportedBy'),
        side:v('i-side'), severity:v('i-severity'), assigned:v('i-assigned'), status:v('i-status'), resolved:v('i-resolved'), resolution:v('i-resolution') };
      if ((rec.status==='Resolved'||rec.status==='Closed') && !rec.resolved) rec.resolved = todayISO();
-     if (isNew) state.issues.push(rec);
-     else Object.assign(i, rec);
+     if (isNew){
+       state.issues.push(rec);
+       log('Issue logged', rec.id+' '+rec.desc);
+       if (state.settings.alertOnCritical && rec.severity==='Critical') criticalAlertEmail(rec);
+     } else {
+       Object.assign(i, rec);
+       log('Issue updated', rec.id+' '+rec.desc);
+     }
      commit(); toast(isNew?'Issue logged':'Issue updated');
      return true;
    });
 }
 
-/* ================= Settings view ================= */
+/* ================= Clients ================= */
+function mapsLink(coords){
+  const c = String(coords||'').trim();
+  if (!c) return '';
+  return 'https://www.google.com/maps?q='+encodeURIComponent(c);
+}
+function viewClients(){
+  return ''
+  + '<div class="toolbar">'
+  +   '<input type="search" id="cq" placeholder="Search client, contact, phone…" value="'+esc(ui.cq)+'">'
+  +   '<div class="spacer"></div>'
+  +   (can('edit') ? '<button class="btn btn-primary" id="addClient">+ Add Client</button>' : '')
+  + '</div>'
+  + '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+  +   '<th>ID</th><th>Client</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>Address</th><th>Location</th><th>Projects</th><th></th>'
+  + '</tr></thead><tbody id="cbody"></tbody></table></div>';
+}
+function clientRow(c){
+  const cnt = state.projects.filter(p=>p.client===c.name).length;
+  const ml = mapsLink(c.coords);
+  const acts = can('edit') ? '<button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button>' : '';
+  return '<tr data-id="'+esc(c.id)+'">'
+  + '<td class="mono">'+esc(c.id)+'</td>'
+  + '<td><span class="strong">'+esc(c.name)+'</span>'+(c.notes?'<span class="sub" title="'+esc(c.notes)+'">'+esc(c.notes)+'</span>':'')+'</td>'
+  + '<td>'+esc(c.contact||'—')+'</td>'
+  + '<td class="nowrap">'+esc(c.phone||'—')+'</td>'
+  + '<td>'+esc(c.email||'—')+'</td>'
+  + '<td>'+esc(c.address||'—')+'</td>'
+  + '<td class="nowrap">'+(ml?'<a href="'+ml+'" target="_blank" rel="noopener">Open map</a><span class="sub">'+esc(c.coords)+'</span>':'—')+'</td>'
+  + '<td>'+cnt+'</td>'
+  + '<td class="nowrap">'+acts+'</td>'
+  + '</tr>';
+}
+function fillClients(){
+  const q = ui.cq.toLowerCase();
+  let rows = state.clients.filter(c=>{
+    if (q && !((c.name||'')+' '+(c.contact||'')+' '+(c.phone||'')+' '+(c.email||'')+' '+(c.address||'')).toLowerCase().includes(q)) return false;
+    return true;
+  }).map(clientRow).join('');
+  if (!rows) rows = '<tr><td colspan="9" class="empty">No clients yet. Use “+ Add Client”.</td></tr>';
+  document.getElementById('cbody').innerHTML = rows;
+}
+function bindClients(){
+  fillClients();
+  document.getElementById('cq').addEventListener('input', e=>{ ui.cq=e.target.value; fillClients(); });
+  const add = document.getElementById('addClient');
+  if (add) add.addEventListener('click', ()=>clientModal());
+  document.getElementById('cbody').addEventListener('click', e=>{
+    if (e.target.closest('a')) return;
+    const b = e.target.closest('[data-act]'); if(!b || !can('edit')) return;
+    const id = b.closest('tr').dataset.id;
+    if (b.dataset.act==='edit') clientModal(id);
+    else {
+      const c = state.clients.find(x=>x.id===id);
+      if (c && confirm('Delete client "'+c.name+'"? (Projects will not be deleted.)')){
+        state.clients = state.clients.filter(x=>x.id!==id);
+        log('Client deleted', id+' '+c.name);
+        commit(); toast('Client deleted');
+      }
+    }
+  });
+}
+function clientModal(id){
+  if (!can('edit')) return;
+  const c = id ? state.clients.find(x=>x.id===id) : null;
+  const isNew = !c;
+  const d = c || {id:nextId('CL-', state.clients, 3), name:'', contact:'', phone:'', email:'', address:'', coords:'', notes:''};
+  const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
+  openModal((isNew?'Add Client':'Edit Client')+' — <span style="font-family:var(--mono)">'+esc(d.id)+'</span>', ''
+   + '<div class="fgrid">'
+   + f('Client Name *','<input type="text" id="c-name" value="'+esc(d.name)+'">')
+   + f('Contact Person','<input type="text" id="c-contact" value="'+esc(d.contact)+'">')
+   + f('Phone','<input type="text" id="c-phone" value="'+esc(d.phone)+'">')
+   + f('Email','<input type="email" id="c-email" value="'+esc(d.email)+'">')
+   + f('Address','<input type="text" id="c-address" value="'+esc(d.address)+'">', true)
+   + f('GPS Coordinates (lat, lng)','<input type="text" id="c-coords" value="'+esc(d.coords)+'" placeholder="24.8607, 67.0011">')
+   + f('Notes','<input type="text" id="c-notes" value="'+esc(d.notes)+'">')
+   + '</div>'
+   + '<div class="hint">Tip: right-click the client location on Google Maps — the coordinates appear at the top of the menu; click them to copy.</div>',
+   ()=>{
+     const v = x=>document.getElementById(x).value.trim();
+     if (!v('c-name')){ toast('Client name is required'); return false; }
+     const rec = { id:d.id, name:v('c-name'), contact:v('c-contact'), phone:v('c-phone'), email:v('c-email'), address:v('c-address'), coords:v('c-coords'), notes:v('c-notes') };
+     if (isNew){ state.clients.push(rec); log('Client added', rec.id+' '+rec.name); }
+     else { Object.assign(c, rec); log('Client updated', rec.id+' '+rec.name); }
+     commit(); toast(isNew?'Client added':'Client updated');
+     return true;
+   });
+}
+
+/* ================= Approvals ================= */
+function viewApprovals(){
+  return ''
+  + '<div class="toolbar">'
+  +   '<select id="rstatus" style="width:auto"><option value="">All statuses</option>'+opts(['Pending','Approved','Rejected','Cancelled'], ui.rstatus)+'</select>'
+  +   '<div class="spacer"></div>'
+  +   (can('edit') ? '<button class="btn btn-primary" id="addReq">+ New Request</button>' : '')
+  + '</div>'
+  + '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+  +   '<th>ID</th><th>Project</th><th>Team Requested</th><th>Requested By</th><th>Note</th><th>Status</th><th>Decision</th><th></th>'
+  + '</tr></thead><tbody id="rbody"></tbody></table></div>'
+  + '<div class="hint" style="margin-top:.6rem">A request is approved or rejected by the lead of the requested team, or by an Admin. Team leads are set in Admin → Teams.</div>';
+}
+function reqRow(r){
+  let acts = '';
+  if (r.status==='Pending'){
+    if (canDecide(r)) acts += '<button class="btn-mini ok" data-act="approve">Approve</button><button class="btn-mini danger" data-act="reject">Reject</button>';
+    if (r.requestedBy===currentUser.u) acts += '<button class="btn-mini" data-act="cancel">Cancel</button>';
+  }
+  const decision = r.status==='Pending' ? '—' : esc(userName(r.decidedBy))+'<span class="sub">'+(r.decidedAt?fmtTs(r.decidedAt):'')+'</span>';
+  return '<tr data-id="'+esc(r.id)+'">'
+  + '<td class="mono">'+esc(r.id)+'</td>'
+  + '<td><span class="strong">'+esc(projName(r.projectId)||r.projectId)+'</span><span class="sub">'+esc(r.projectId)+'</span></td>'
+  + '<td>'+pill(teamName(r.teamId)||r.teamId,'info')+'</td>'
+  + '<td>'+esc(userName(r.requestedBy))+'<span class="sub">'+fmtTs(r.requestedAt)+'</span></td>'
+  + '<td><span class="sub" style="max-width:220px" title="'+esc(r.note)+'">'+esc(r.note||'—')+'</span></td>'
+  + '<td>'+statusPill(r.status)+'</td>'
+  + '<td>'+decision+'</td>'
+  + '<td class="nowrap">'+acts+'</td>'
+  + '</tr>';
+}
+function fillRequests(){
+  let list = state.requests.slice().reverse();
+  if (ui.rstatus) list = list.filter(r=>r.status===ui.rstatus);
+  let rows = list.map(reqRow).join('');
+  if (!rows) rows = '<tr><td colspan="8" class="empty">No requests yet. Editors can request adding a team to a project; the team lead (or an Admin) approves it.</td></tr>';
+  document.getElementById('rbody').innerHTML = rows;
+}
+function bindApprovals(){
+  fillRequests();
+  document.getElementById('rstatus').addEventListener('change', e=>{ ui.rstatus=e.target.value; fillRequests(); });
+  const add = document.getElementById('addReq');
+  if (add) add.addEventListener('click', ()=>requestModal());
+  document.getElementById('rbody').addEventListener('click', e=>{
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const r = state.requests.find(x=>x.id===b.closest('tr').dataset.id); if(!r || r.status!=='Pending') return;
+    if (b.dataset.act==='approve' && canDecide(r)) decideRequest(r, 'Approved');
+    else if (b.dataset.act==='reject' && canDecide(r)) decideRequest(r, 'Rejected');
+    else if (b.dataset.act==='cancel' && r.requestedBy===currentUser.u){
+      r.status = 'Cancelled'; r.decidedBy = currentUser.u; r.decidedAt = Date.now();
+      log('Request cancelled', r.id);
+      commit(false); renderShell(); toast('Request cancelled');
+    }
+  });
+}
+function requestModal(){
+  if (!can('edit')) return;
+  if (!state.projects.length){ toast('Add a project first'); return; }
+  if (!state.teams.length){ toast(can('admin') ? 'Create a team first (Admin → Teams)' : 'No teams exist yet — ask your administrator to create teams'); return; }
+  const projOpts = state.projects.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.id+' — '+p.name)+'</option>').join('');
+  const teamOpts = state.teams.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+(t.lead?' (Lead: '+esc(userName(t.lead))+')':' (No lead — Admin approves)')+'</option>').join('');
+  const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
+  openModal('Request Team Assignment', ''
+   + '<div class="fgrid">'
+   + f('Project *','<select id="r-project">'+projOpts+'</select>', true)
+   + f('Team to Add *','<select id="r-team">'+teamOpts+'</select>', true)
+   + f('Note (why is this team needed?)','<textarea id="r-note"></textarea>', true)
+   + '</div>'
+   + '<div class="hint">The request will be sent for approval to the selected team\'s lead (or any Admin).</div>',
+   ()=>{
+     const v = x=>document.getElementById(x).value;
+     const projectId = v('r-project'), teamId = v('r-team');
+     const proj = state.projects.find(p=>p.id===projectId);
+     if (proj && (proj.assignedTeams||[]).indexOf(teamId)>-1){ toast('This team is already assigned to that project'); return false; }
+     const rec = { id:nextId('REQ-', state.requests, 3), projectId:projectId, teamId:teamId,
+       requestedBy:currentUser.u, requestedAt:Date.now(), note:v('r-note').trim(),
+       status:'Pending', decidedBy:'', decidedAt:0 };
+     state.requests.push(rec);
+     log('Team request created', rec.id+': '+teamName(teamId)+' for '+projectId);
+     if (state.settings.alertOnRequest) requestAlertEmail(rec);
+     commit(false); renderShell(); toast('Request sent for approval');
+     return true;
+   });
+}
+function decideRequest(r, verdict){
+  r.status = verdict; r.decidedBy = currentUser.u; r.decidedAt = Date.now();
+  if (verdict==='Approved'){
+    const p = state.projects.find(x=>x.id===r.projectId);
+    if (p){
+      p.assignedTeams = p.assignedTeams || [];
+      if (p.assignedTeams.indexOf(r.teamId)===-1) p.assignedTeams.push(r.teamId);
+    }
+  }
+  log('Request '+verdict.toLowerCase(), r.id+': '+teamName(r.teamId)+' for '+r.projectId);
+  if (state.settings.alertOnRequest) decisionAlertEmail(r, verdict);
+  commit(false); renderShell(); toast('Request '+verdict.toLowerCase());
+}
+
+/* ================= Admin (teams + users + activity) ================= */
+function viewAdmin(){
+  const defWarn = state.users.some(u=>u.u==='admin' && u.hash===DEF_HASH)
+    ? '<div class="banner">The default admin password has not been changed yet — change it now using the "Password" button above.</div>' : '';
+  const teamRows = state.teams.map(t=>{
+    const members = state.users.filter(u=>u.team===t.id).length;
+    return '<tr data-id="'+esc(t.id)+'">'
+    + '<td class="mono">'+esc(t.id)+'</td>'
+    + '<td><span class="strong">'+esc(t.name)+'</span>'+(t.desc?'<span class="sub">'+esc(t.desc)+'</span>':'')+'</td>'
+    + '<td>'+(t.lead?esc(userName(t.lead)):'<span class="sub">—</span>')+'</td>'
+    + '<td>'+members+'</td>'
+    + '<td class="nowrap"><button class="btn-mini" data-act="edit">Edit</button><button class="btn-mini danger" data-act="del">Del</button></td>'
+    + '</tr>';
+  }).join('') || '<tr><td colspan="5" class="empty">No teams yet. Create teams, then assign users and team leads.</td></tr>';
+  const userRows = state.users.map(u=>{
+    return '<tr data-u="'+esc(u.u)+'">'
+    + '<td><span class="strong">'+esc(u.name)+'</span></td>'
+    + '<td class="mono">'+esc(u.u)+'</td>'
+    + '<td>'+pill(u.role, u.role==='Admin'?'info':(u.role==='Editor'?'ok':'neutral'))+'</td>'
+    + '<td>'+(u.team?esc(teamName(u.team)||'—'):'—')+'</td>'
+    + '<td>'+esc(u.email||'—')+'</td>'
+    + '<td>'+(u.active!==false?pill('Active','ok'):pill('Inactive','neutral'))+'</td>'
+    + '<td class="nowrap">'
+    +   '<button class="btn-mini" data-act="edit">Edit</button>'
+    +   '<button class="btn-mini" data-act="reset">Reset password</button>'
+    +   '<button class="btn-mini danger" data-act="del">Del</button>'
+    + '</td></tr>';
+  }).join('');
+  const actRows = state.activity.slice(-100).reverse().map(a=>'<tr>'
+    + '<td class="nowrap">'+fmtTs(a.ts)+'</td><td class="mono">'+esc(a.u)+'</td>'
+    + '<td class="strong">'+esc(a.a)+'</td><td>'+esc(a.d)+'</td></tr>').join('')
+    || '<tr><td colspan="4" class="empty">No activity yet.</td></tr>';
+  return defWarn
+  + '<div class="card" style="margin-bottom:1rem"><div class="card-h"><h3>Teams</h3><button class="btn btn-primary" id="addTeam">+ Add Team</button></div>'
+  + '<div class="tbl-wrap" style="border:none;box-shadow:none"><table class="tbl compact"><thead><tr><th>ID</th><th>Team</th><th>Team Lead</th><th>Members</th><th></th></tr></thead><tbody id="tbody">'+teamRows+'</tbody></table></div>'
+  + '<div class="card-b hint" style="padding-top:.4rem">The team lead approves or rejects requests to add their team to a project. Assign users to teams from the Users table below (Edit → Team).</div></div>'
+  + '<div class="card" style="margin-bottom:1rem"><div class="card-h"><h3>Users &amp; Access</h3><button class="btn btn-primary" id="addUser">+ Add User</button></div>'
+  + '<div class="tbl-wrap" style="border:none;box-shadow:none"><table class="tbl compact"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Team</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody id="ubody">'+userRows+'</tbody></table></div>'
+  + '<div class="card-b hint" style="padding-top:.4rem">Roles: <b>Admin</b> = full access including users &amp; settings · <b>Editor</b> = add/edit projects, issues &amp; clients · <b>Viewer</b> = read-only + reports</div></div>'
+  + '<div class="card"><div class="card-h"><h3>Activity Log</h3><button class="btn" id="clearLog">Clear log</button></div>'
+  + '<div class="tbl-wrap" style="border:none;box-shadow:none"><table class="tbl compact"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr></thead><tbody>'+actRows+'</tbody></table></div></div>';
+}
+function bindAdmin(){
+  document.getElementById('addTeam').addEventListener('click', ()=>teamModal());
+  document.getElementById('tbody').addEventListener('click', e=>{
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const id = b.closest('tr').dataset.id;
+    const t = state.teams.find(x=>x.id===id); if(!t) return;
+    if (b.dataset.act==='edit') teamModal(id);
+    else {
+      if (!confirm('Delete team "'+t.name+'"? Members will be unassigned and pending requests for this team will be cancelled.')) return;
+      state.users.forEach(u=>{ if(u.team===id) u.team=''; });
+      state.projects.forEach(p=>{ if(Array.isArray(p.assignedTeams)) p.assignedTeams = p.assignedTeams.filter(x=>x!==id); });
+      state.requests.forEach(r=>{ if(r.teamId===id && r.status==='Pending'){ r.status='Cancelled'; r.decidedBy=currentUser.u; r.decidedAt=Date.now(); } });
+      state.teams = state.teams.filter(x=>x.id!==id);
+      log('Team deleted', id+' '+t.name);
+      commit(false); renderShell(); toast('Team deleted');
+    }
+  });
+  document.getElementById('addUser').addEventListener('click', ()=>userModal());
+  document.getElementById('clearLog').addEventListener('click', ()=>{
+    if (!confirm('Clear the activity log?')) return;
+    state.activity = []; log('Activity log cleared','');
+    commit(); toast('Log cleared');
+  });
+  document.getElementById('ubody').addEventListener('click', async e=>{
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const uname = b.closest('tr').dataset.u;
+    const user = state.users.find(x=>x.u===uname); if(!user) return;
+    if (b.dataset.act==='edit') userModal(uname);
+    else if (b.dataset.act==='reset'){
+      const np = prompt('Enter a new password for "'+user.name+'" (minimum 4 characters):');
+      if (np===null) return;
+      if (np.length < 4){ toast('Password must be at least 4 characters'); return; }
+      user.hash = await hashPass(user.u, np);
+      log('Password reset', 'for '+user.u);
+      commit(); toast('Password reset — share the new password with the user');
+    } else if (b.dataset.act==='del'){
+      if (user.u === currentUser.u){ toast('You cannot delete your own account'); return; }
+      const admins = state.users.filter(x=>x.role==='Admin' && x.active!==false);
+      if (user.role==='Admin' && admins.length<=1){ toast('The last Admin account cannot be deleted'); return; }
+      if (!confirm('Delete user "'+user.name+'" ('+user.u+')?')) return;
+      state.teams.forEach(t=>{ if(t.lead===user.u) t.lead=''; });
+      state.users = state.users.filter(x=>x.u!==uname);
+      log('User deleted', uname);
+      commit(); toast('User deleted');
+    }
+  });
+}
+function teamModal(id){
+  const t = id ? state.teams.find(x=>x.id===id) : null;
+  const isNew = !t;
+  const d = t || {id:nextId('TM-', state.teams, 3), name:'', lead:'', desc:''};
+  const leadOpts = '<option value="">— No lead yet —</option>' + state.users.map(u=>'<option value="'+esc(u.u)+'"'+(u.u===d.lead?' selected':'')+'>'+esc(u.name+' ('+u.u+')')+'</option>').join('');
+  const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
+  openModal((isNew?'Add Team':'Edit Team')+' — <span style="font-family:var(--mono)">'+esc(d.id)+'</span>', ''
+   + '<div class="fgrid">'
+   + f('Team Name *','<input type="text" id="t-name" value="'+esc(d.name)+'">', true)
+   + f('Team Lead','<select id="t-lead">'+leadOpts+'</select>', true)
+   + f('Description','<input type="text" id="t-desc" value="'+esc(d.desc)+'">', true)
+   + '</div>'
+   + '<div class="hint">The team lead can approve or reject requests to assign this team to projects.</div>',
+   ()=>{
+     const v = x=>document.getElementById(x).value;
+     const name = v('t-name').trim();
+     if (!name){ toast('Team name is required'); return false; }
+     const rec = { id:d.id, name:name, lead:v('t-lead'), desc:v('t-desc').trim() };
+     if (isNew){ state.teams.push(rec); log('Team added', rec.id+' '+rec.name); }
+     else { Object.assign(t, rec); log('Team updated', rec.id+' '+rec.name); }
+     commit(); toast(isNew?'Team added':'Team updated');
+     return true;
+   });
+}
+function userModal(uname){
+  const u = uname ? state.users.find(x=>x.u===uname) : null;
+  const isNew = !u;
+  const d = u || {name:'', u:'', email:'', role:'Editor', team:'', active:true};
+  const teamOpts = '<option value="">— No team —</option>' + state.teams.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===d.team?' selected':'')+'>'+esc(t.name)+'</option>').join('');
+  const f = (lab,html,full)=>'<div'+(full?' class="full"':'')+'><label class="f">'+lab+'</label>'+html+'</div>';
+  openModal(isNew?'Add User':'Edit User — '+esc(d.u), ''
+   + '<div class="fgrid">'
+   + f('Full Name *','<input type="text" id="u-name" value="'+esc(d.name)+'">')
+   + f('Username *', isNew ? '<input type="text" id="u-user" value="" placeholder="e.g. bilal">' : '<input type="text" id="u-user" value="'+esc(d.u)+'" disabled>')
+   + f('Email','<input type="email" id="u-email" value="'+esc(d.email)+'">')
+   + f('Role','<select id="u-role">'+opts(ROLES, d.role)+'</select>')
+   + f('Team','<select id="u-team">'+teamOpts+'</select>')
+   + f(isNew?'Password *':'New Password (leave blank to keep current)','<input type="password" id="u-pass" value="">')
+   + '<div><label class="f">Status</label><label class="chk"><input type="checkbox" id="u-active"'+(d.active!==false?' checked':'')+'> Active (login allowed)</label></div>'
+   + '</div>',
+   async ()=>{
+     const v = x=>document.getElementById(x).value.trim();
+     const name = v('u-name');
+     if (!name){ toast('Full name is required'); return false; }
+     if (isNew){
+       const un = v('u-user').toLowerCase().replace(/\s+/g,'');
+       if (!un){ toast('Username is required'); return false; }
+       if (state.users.some(x=>x.u.toLowerCase()===un)){ toast('This username already exists'); return false; }
+       const pw = document.getElementById('u-pass').value;
+       if (pw.length < 4){ toast('Password must be at least 4 characters'); return false; }
+       const rec = { u:un, name:name, email:v('u-email'), role:v('u-role'), team:v('u-team'), active:document.getElementById('u-active').checked, hash: await hashPass(un, pw) };
+       state.users.push(rec);
+       log('User added', un+' ('+rec.role+')');
+     } else {
+       const newRole = v('u-role');
+       const newActive = document.getElementById('u-active').checked;
+       const otherAdmins = state.users.filter(x=>x.u!==u.u && x.role==='Admin' && x.active!==false).length;
+       if (u.role==='Admin' && (newRole!=='Admin' || !newActive) && otherAdmins===0){ toast('At least one active Admin is required'); return false; }
+       u.name = name; u.email = v('u-email'); u.role = newRole; u.team = v('u-team'); u.active = newActive;
+       const pw = document.getElementById('u-pass').value;
+       if (pw){ if (pw.length<4){ toast('Password must be at least 4 characters'); return false; } u.hash = await hashPass(u.u, pw); }
+       log('User updated', u.u+' ('+u.role+')');
+       if (currentUser.u===u.u) currentUser = u;
+     }
+     commit(); toast(isNew?'User added':'User updated');
+     return true;
+   });
+}
+
+/* ================= Settings ================= */
 function viewSettings(){
   const s = state.settings;
   return ''
@@ -638,17 +1175,30 @@ function viewSettings(){
   +   '<div class="logo-prev"><img id="logoPrev" src="'+(s.logo||DEFAULT_LOGO)+'" alt="Logo preview"></div>'
   +   '<div class="set-row"><label class="f">Company Logo</label>'
   +     '<input type="file" id="logoFile" accept="image/*">'
-  +     '<div class="hint">PNG/JPG. Used in the header and on PDF reports. <button class="btn-mini" id="logoReset" type="button">Reset to Securic logo</button></div></div>'
+  +     '<div class="hint">PNG/JPG, under 400 KB. Used in the header, login screen and PDF reports. <button class="btn-mini" id="logoReset" type="button">Reset to default logo</button></div></div>'
   +   '<div class="set-row"><label class="f">Company Name</label><input type="text" id="setCompany" value="'+esc(s.company)+'"></div>'
-  +   '<div class="set-row"><label class="f">Accent Color</label><div class="color-row"><input type="color" id="setAccent" value="'+esc(s.accent)+'"><span class="hint">Buttons aur active tab ka color</span></div></div>'
+  +   '<div class="set-row"><label class="f">Accent Color</label><div class="color-row"><input type="color" id="setAccent" value="'+esc(s.accent)+'"><span class="hint">Used for buttons and the active tab</span></div></div>'
   +   '<button class="btn btn-primary" id="saveBrand">Save branding</button>'
   + '</div></div>'
   + '<div class="card"><div class="card-h"><h3>Dropdown Lists</h3></div><div class="card-b">'
   +   '<div class="set-row"><label class="f">Project Phases (one per line)</label><textarea id="setPhases" rows="7">'+esc(s.phases.join('\n'))+'</textarea></div>'
-  +   '<div class="set-row"><label class="f">Team Members (one per line)</label><textarea id="setTeam" rows="7">'+esc(s.team.join('\n'))+'</textarea><div class="hint">Lead / Reported By / Assigned To fields mein suggestions ke liye</div></div>'
+  +   '<div class="set-row"><label class="f">Staff Names (one per line)</label><textarea id="setTeam" rows="7">'+esc(s.team.join('\n'))+'</textarea><div class="hint">Used as suggestions in Lead / Reported By / Assigned To fields</div></div>'
   +   '<button class="btn btn-primary" id="saveLists">Save lists</button>'
   + '</div></div>'
   + '</div>'
+  + '<div class="card" style="margin-top:1rem"><div class="card-h"><h3>Email Alerts &amp; Reports</h3></div><div class="card-b">'
+  +   '<div class="fgrid">'
+  +   '<div class="full"><label class="f">Alert Recipients (comma separated emails)</label><input type="text" id="setRecip" value="'+esc(s.alertRecipients)+'" placeholder="manager@company.com, team@company.com"></div>'
+  +   '<div><label class="chk"><input type="checkbox" id="setAlertProj"'+(s.alertOnProject?' checked':'')+'> Email alert when a new project is added</label></div>'
+  +   '<div><label class="chk"><input type="checkbox" id="setAlertCrit"'+(s.alertOnCritical?' checked':'')+'> Email alert when a Critical issue is logged</label></div>'
+  +   '<div class="full"><label class="chk"><input type="checkbox" id="setAlertReq"'+(s.alertOnRequest?' checked':'')+'> Email alert when an approval request is created or decided</label></div>'
+  +   '<div><label class="f">EmailJS Service ID</label><input type="text" id="setEjS" value="'+esc(s.ejService)+'" placeholder="service_xxxxxx"></div>'
+  +   '<div><label class="f">EmailJS Template ID</label><input type="text" id="setEjT" value="'+esc(s.ejTemplate)+'" placeholder="template_xxxxxx"></div>'
+  +   '<div><label class="f">EmailJS Public Key</label><input type="text" id="setEjK" value="'+esc(s.ejKey)+'" placeholder="XXXXXXXXXXXXX"></div>'
+  +   '<div style="display:flex;align-items:flex-end;gap:.6rem"><button class="btn btn-primary" id="saveEmail">Save email settings</button><button class="btn" id="testEmail">Send test email</button></div>'
+  +   '</div>'
+  +   '<div class="hint" style="margin-top:.6rem"><b>For automatic emails (free):</b> create a free account at emailjs.com → connect your Gmail/Outlook under "Email Services" (this gives a Service ID) → create a template under "Email Templates" with Subject = {{subject}}, Content = {{message}}, and "To Email" = {{to_email}} (this gives a Template ID) → copy your Public Key from the Account page → paste all three above and save. If these are not configured, email buttons will open your own email app instead.</div>'
+  + '</div></div>'
   + '<div class="card" style="margin-top:1rem"><div class="card-h"><h3>Data — Backup &amp; Restore</h3></div><div class="card-b">'
   +   '<div style="display:flex;gap:.6rem;flex-wrap:wrap">'
   +     '<button class="btn" id="btnExportJson">Download backup (JSON)</button>'
@@ -656,21 +1206,22 @@ function viewSettings(){
   +     '<input type="file" id="importFile" accept=".json,application/json" style="display:none">'
   +     '<button class="btn btn-danger" id="btnResetData">Reset to sample data</button>'
   +   '</div>'
-  +   '<div class="hint">Data is device/browser ke andar save hota hai. Backup file dusre computer par restore ki ja sakti hai.</div>'
+  +   '<div class="hint">All data (including users and teams) is stored in this device\'s browser. To give team members the same users and data, send them a backup file and have them use Restore on their device.</div>'
   + '</div></div>';
 }
 function bindSettings(){
   let pendingLogo = null;
   document.getElementById('logoFile').addEventListener('change', e=>{
     const file = e.target.files[0]; if(!file) return;
-    if (file.size > 400*1024){ toast('Logo 400 KB se chhota rakhen'); e.target.value=''; return; }
+    if (file.size > 400*1024){ toast('Please use a logo under 400 KB'); e.target.value=''; return; }
     const r = new FileReader();
     r.onload = ()=>{ pendingLogo = r.result; document.getElementById('logoPrev').src = pendingLogo; };
     r.readAsDataURL(file);
   });
   document.getElementById('logoReset').addEventListener('click', ()=>{
-    pendingLogo = ''; document.getElementById('logoPrev').src = DEFAULT_LOGO; toast('Logo reset — Save branding dabayen');
+    document.getElementById('logoPrev').src = DEFAULT_LOGO;
     pendingLogo = 'RESET';
+    toast('Logo reset — click "Save branding" to apply');
   });
   document.getElementById('setAccent').addEventListener('input', e=>{
     document.documentElement.style.setProperty('--accent', e.target.value);
@@ -681,14 +1232,29 @@ function bindSettings(){
     s.accent = document.getElementById('setAccent').value;
     if (pendingLogo === 'RESET') s.logo = '';
     else if (pendingLogo) s.logo = pendingLogo;
-    commit(); toast('Branding saved');
+    log('Branding updated','');
+    commit(false); renderShell(); toast('Branding saved');
   });
   document.getElementById('saveLists').addEventListener('click', ()=>{
     const lines = id => document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
     const ph = lines('setPhases'), tm = lines('setTeam');
-    if (!ph.length){ toast('Kam az kam ek phase zaroori hai'); return; }
+    if (!ph.length){ toast('At least one phase is required'); return; }
     state.settings.phases = ph; state.settings.team = tm;
+    log('Lists updated','');
     commit(); toast('Lists saved');
+  });
+  document.getElementById('saveEmail').addEventListener('click', ()=>{
+    const s = state.settings, v = x=>document.getElementById(x).value.trim();
+    s.alertRecipients = v('setRecip');
+    s.alertOnProject = document.getElementById('setAlertProj').checked;
+    s.alertOnCritical = document.getElementById('setAlertCrit').checked;
+    s.alertOnRequest = document.getElementById('setAlertReq').checked;
+    s.ejService = v('setEjS'); s.ejTemplate = v('setEjT'); s.ejKey = v('setEjK');
+    log('Email settings updated','');
+    commit(false); toast('Email settings saved');
+  });
+  document.getElementById('testEmail').addEventListener('click', ()=>{
+    sendEmail('Test Email — '+state.settings.company, 'This is a test email from the '+state.settings.company+' Project Tracker.\nIf you received it, email alerts are working correctly.');
   });
   document.getElementById('btnExportJson').addEventListener('click', ()=>{
     const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
@@ -696,38 +1262,50 @@ function bindSettings(){
     a.href = URL.createObjectURL(blob);
     a.download = 'securic-tracker-backup-'+todayISO()+'.json';
     a.click(); URL.revokeObjectURL(a.href);
-    toast('Backup downloaded');
+    log('Backup downloaded','');
+    commit(false); toast('Backup downloaded');
   });
   document.getElementById('btnImportJson').addEventListener('click', ()=>document.getElementById('importFile').click());
   document.getElementById('importFile').addEventListener('change', e=>{
     const file = e.target.files[0]; if(!file) return;
     const r = new FileReader();
-    r.onload = ()=>{
+    r.onload = async ()=>{
       try{
         const data = JSON.parse(r.result);
         if (!Array.isArray(data.projects) || !Array.isArray(data.issues)) throw new Error('bad');
-        if (!confirm('Restore backup? Current data will be replaced.')) return;
-        state = { settings: Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), data.settings||{}),
-                  projects: data.projects, issues: data.issues };
-        commit(); toast('Backup restored');
+        if (!confirm('Restore this backup? Current data (including users) will be replaced.')) return;
+        state = {
+          settings: Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), data.settings||{}),
+          users: Array.isArray(data.users) && data.users.length ? data.users : state.users,
+          teams: Array.isArray(data.teams) ? data.teams : [],
+          clients: Array.isArray(data.clients) ? data.clients : [],
+          projects: data.projects, issues: data.issues,
+          requests: Array.isArray(data.requests) ? data.requests : [],
+          activity: Array.isArray(data.activity) ? data.activity : []
+        };
+        if (!state.users.find(x=>x.u===currentUser.u)) state.users.push(currentUser);
+        log('Backup restored','');
+        commit(false); renderShell(); toast('Backup restored');
       }catch(err){ toast('Invalid backup file'); }
     };
     r.readAsText(file);
     e.target.value = '';
   });
-  document.getElementById('btnResetData').addEventListener('click', ()=>{
-    if (!confirm('Reset everything to sample data? Your current projects, issues and settings will be removed.')) return;
-    state = defaults();
-    commit(); toast('Reset complete');
+  document.getElementById('btnResetData').addEventListener('click', async ()=>{
+    if (!confirm('Reset everything to sample data? Projects, issues, clients, teams and settings will be reset (users are kept).')) return;
+    const keepUsers = state.users;
+    state = defaults(); state.users = keepUsers;
+    log('Data reset to samples','');
+    commit(false); renderShell(); toast('Reset complete');
   });
 }
 
 /* ================= Modal ================= */
-function openModal(title, bodyHTML, onSave){
+function openModal(title, bodyHTML, onSave, narrow){
   const root = document.getElementById('modal-root');
   root.innerHTML = ''
    + '<div class="overlay"></div>'
-   + '<div class="modal" role="dialog" aria-modal="true">'
+   + '<div class="modal'+(narrow?' narrow':'')+'" role="dialog" aria-modal="true">'
    +   '<div class="m-h"><h2>'+title+'</h2><button class="x" id="mClose" aria-label="Close">×</button></div>'
    +   '<div class="m-b">'+bodyHTML+'</div>'
    +   '<div class="m-f"><button class="btn" id="mCancel">Cancel</button><button class="btn btn-primary" id="mSave">Save</button></div>'
@@ -738,8 +1316,108 @@ function openModal(title, bodyHTML, onSave){
   document.addEventListener('keydown', onKey);
   document.getElementById('mClose').addEventListener('click', close);
   document.getElementById('mCancel').addEventListener('click', close);
-  document.getElementById('mSave').addEventListener('click', ()=>{ if (onSave()!==false) close(); });
+  document.getElementById('mSave').addEventListener('click', async ()=>{
+    const r = onSave();
+    const ok = (r && typeof r.then==='function') ? await r : r;
+    if (ok !== false) close();
+  });
   const first = root.querySelector('input,select,textarea'); if (first) first.focus();
+}
+
+/* ================= Email ================= */
+async function sendEmail(subject, body, auto){
+  const s = state.settings;
+  const to = (s.alertRecipients||'').trim();
+  if (auto && !to){ log('Email skipped (no recipients)', subject); return; }
+  if (s.ejService && s.ejTemplate && s.ejKey){
+    if (!to){ toast('Add alert recipient emails in Settings first'); return; }
+    try{
+      const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ service_id:s.ejService, template_id:s.ejTemplate, user_id:s.ejKey,
+          template_params:{ to_email:to, subject:subject, message:body } })
+      });
+      if (res.ok){ toast('Email sent to: '+to); log('Email sent', subject); commit(false); return; }
+      if (!auto) toast('Email service error ('+res.status+') — opening your email app instead');
+    }catch(e){ if (!auto) toast('Could not reach the email service — opening your email app instead'); }
+    if (auto){ log('Email failed (service error)', subject); return; }
+  }
+  let b = body; if (b.length > 1700) b = b.slice(0,1700)+'\n…(truncated — use the PDF export for the full report)';
+  const href = 'mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(b);
+  const a = document.createElement('a'); a.href = href; a.click();
+  log('Email compose opened', subject); commit(false);
+}
+function projectAlertEmail(p){
+  const body = 'NEW PROJECT ADDED\n\n'
+   + 'Project: '+p.name+' ('+p.id+')\nClient: '+(p.client||'—')+'\nType: '+p.type+' | Priority: '+p.priority
+   + '\nLead: '+(p.lead||'—')+'\nSupport members: '+(p.team||'—')
+   + '\nStart: '+fmtDate(p.start)+' | Target: '+fmtDate(p.target)
+   + '\nPhase: '+(p.phase||'—')+' | Status: '+p.status
+   + '\n\nAdded by: '+(currentUser?currentUser.name:'—')+'\n— '+state.settings.company+' Project Tracker';
+  sendEmail('New Project: '+p.name+' ('+p.id+')', body, true);
+}
+function criticalAlertEmail(i){
+  const body = 'CRITICAL ISSUE LOGGED\n\n'
+   + 'Issue: '+i.desc+' ('+i.id+')\nProject: '+i.projectId+' — '+(projName(i.projectId)||'')
+   + '\nResponsible Side: '+i.side+'\nAssigned To: '+(i.assigned||'—')
+   + '\nReported By: '+(i.reportedBy||'—')+' on '+fmtDate(i.reported)
+   + '\n\n— '+state.settings.company+' Project Tracker';
+  sendEmail('CRITICAL Issue: '+i.desc.slice(0,60)+' ('+i.id+')', body, true);
+}
+function requestAlertEmail(r){
+  const t = teamById(r.teamId);
+  const body = 'TEAM ASSIGNMENT REQUEST\n\n'
+   + 'Request: '+r.id+'\nProject: '+r.projectId+' — '+(projName(r.projectId)||'')
+   + '\nTeam requested: '+(t?t.name:r.teamId)
+   + '\nApprover: '+(t && t.lead ? userName(t.lead) : 'Any Admin')
+   + '\nRequested by: '+userName(r.requestedBy)
+   + (r.note ? '\nNote: '+r.note : '')
+   + '\n\nSign in to the tracker to approve or reject this request.\n— '+state.settings.company+' Project Tracker';
+  sendEmail('Approval Request '+r.id+': '+(t?t.name:'Team')+' for '+r.projectId, body, true);
+}
+function decisionAlertEmail(r, verdict){
+  const body = 'REQUEST '+verdict.toUpperCase()+'\n\n'
+   + 'Request: '+r.id+'\nProject: '+r.projectId+' — '+(projName(r.projectId)||'')
+   + '\nTeam: '+(teamName(r.teamId)||r.teamId)
+   + '\nRequested by: '+userName(r.requestedBy)
+   + '\nDecision by: '+userName(r.decidedBy)
+   + '\n\n— '+state.settings.company+' Project Tracker';
+  sendEmail('Request '+r.id+' '+verdict+' — '+(teamName(r.teamId)||'Team'), body, true);
+}
+function buildReportText(){
+  const s = stats();
+  let t = state.settings.company+' — STATUS REPORT ('+fmtDate(todayISO())+')\n\n';
+  t += 'PROJECTS: Total '+s.total+' | New '+s.nw+' | Ongoing '+s.og+' | In Progress '+s.ip+' | On Hold '+s.oh+' | Completed '+s.done+' | Overdue '+s.overdue+' | Avg Progress '+s.avg+'%\n';
+  t += 'ISSUES: Total '+s.ti+' | Open '+s.oi+' | Resolved/Closed '+s.ri+' | Critical Open '+s.crit+'\n';
+  t += 'OPEN BLOCKERS BY SIDE: Customer '+s.sc+' | Securic '+s.ss+' | Third Party '+s.st+'\n';
+  t += 'PENDING APPROVALS: '+s.pend+'\n\nPROJECT LIST:\n';
+  state.projects.forEach(p=>{
+    const dl = daysLeft(p);
+    const dlTxt = dl==='done' ? 'Done' : (dl==null?'—':(dl<0?('OVERDUE '+Math.abs(dl)+'d'):(dl+'d left')));
+    t += '- '+p.id+' '+p.name+' ['+(p.client||'—')+'] '+p.status+' '+( +p.progress||0)+'% | '+dlTxt+' | Lead: '+(p.lead||'—')+(p.issue?(' | Issue('+p.issueSide+'): '+p.issue):'')+'\n';
+  });
+  t += '\nOPEN ISSUES:\n';
+  const open = state.issues.filter(isOpenIssue);
+  if (!open.length) t += '- None\n';
+  open.forEach(i=>{ t += '- '+i.id+' ['+i.severity+'/'+i.side+'] '+i.desc+' — '+i.projectId+' | Assigned: '+(i.assigned||'—')+' | Open '+daysOpen(i)+'d\n'; });
+  t += '\nGenerated by '+(currentUser?currentUser.name:'—')+' — '+state.settings.company+' Project Tracker';
+  return t;
+}
+function buildPendingText(){
+  let t = state.settings.company+' — PENDING TASKS & OVERDUE ('+fmtDate(todayISO())+')\n\nOVERDUE PROJECTS:\n';
+  const late = state.projects.filter(isOverdue);
+  if (!late.length) t += '- None\n';
+  late.forEach(p=>{ t += '- '+p.id+' '+p.name+' ['+(p.client||'—')+'] — '+Math.abs(daysLeft(p))+' days late | Lead: '+(p.lead||'—')+' | '+( +p.progress||0)+'% done\n'; });
+  t += '\nOPEN ISSUES:\n';
+  const open = state.issues.filter(isOpenIssue);
+  if (!open.length) t += '- None\n';
+  open.forEach(i=>{ t += '- '+i.id+' ['+i.severity+'/'+i.side+'] '+i.desc+' — Assigned: '+(i.assigned||'—')+' | Open '+daysOpen(i)+'d\n'; });
+  const pend = state.requests.filter(r=>r.status==='Pending');
+  t += '\nPENDING APPROVAL REQUESTS:\n';
+  if (!pend.length) t += '- None\n';
+  pend.forEach(r=>{ t += '- '+r.id+' '+(teamName(r.teamId)||'Team')+' for '+r.projectId+' — requested by '+userName(r.requestedBy)+'\n'; });
+  t += '\n— '+state.settings.company+' Project Tracker';
+  return t;
 }
 
 /* ================= PDF report ================= */
@@ -752,10 +1430,11 @@ function buildReport(){
   const projRows = state.projects.map(p=>{
     const dl = daysLeft(p);
     const dlTxt = dl==='done' ? 'Done' : (dl==null ? '—' : (dl<0 ? 'Overdue '+Math.abs(dl)+'d' : dl+'d left'));
+    const tms = (p.assignedTeams||[]).map(id=>teamName(id)).filter(Boolean).join(', ');
     return '<tr>'
      + '<td>'+esc(p.id)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.client||'—')+'</td><td>'+esc(p.type||'—')+'</td>'
      + '<td>'+rPill(p.priority||'—', PRIO_PILL[p.priority]||'neutral')+'</td>'
-     + '<td>'+esc(p.lead||'—')+'</td>'
+     + '<td>'+esc(p.lead||'—')+(tms?'<br><span style="font-size:7.2pt;color:#555">'+esc(tms)+'</span>':'')+'</td>'
      + '<td>'+fmtDate(p.start)+'</td><td>'+fmtDate(p.target)+'</td>'
      + '<td>'+esc(p.phase||'—')+'</td>'
      + '<td>'+rPill(p.status, STATUS_PILL[p.status]||'neutral')+'</td>'
@@ -779,17 +1458,17 @@ function buildReport(){
    + '<div class="r-head">'
    +   '<img src="'+(set.logo||DEFAULT_LOGO)+'" alt="">'
    +   '<div><div class="t1">'+esc(set.company)+'</div><div class="t2">Project &amp; Support Status Report</div></div>'
-   +   '<div class="meta">Generated: '+now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'<br>Projects: '+s.total+' · Issues: '+s.ti+'</div>'
+   +   '<div class="meta">Generated: '+now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'<br>By: '+esc(currentUser?currentUser.name:'—')+' · Projects: '+s.total+' · Issues: '+s.ti+'</div>'
    + '</div>'
    + '<div class="r-sec">Summary</div>'
    + '<div class="r-kpis">'
    +   k(s.total,'Total Projects')+k(s.nw,'New')+k(s.og,'Ongoing')+k(s.ip,'In Progress')+k(s.oh,'On Hold')+k(s.done,'Completed')+k(s.overdue,'Overdue')+k(s.avg+'%','Avg Progress')
    + '</div>'
    + '<div class="r-kpis" style="margin-top:6px">'
-   +   k(s.ti,'Total Issues')+k(s.oi,'Open Issues')+k(s.ri,'Resolved/Closed')+k(s.crit,'Critical Open')+k(s.sc,'Customer Side')+k(s.ss,'Securic Side')+k(s.st,'Third Party')+k('','')
+   +   k(s.ti,'Total Issues')+k(s.oi,'Open Issues')+k(s.ri,'Resolved/Closed')+k(s.crit,'Critical Open')+k(s.sc,'Customer Side')+k(s.ss,'Securic Side')+k(s.st,'Third Party')+k(s.pend,'Pending Approvals')
    + '</div>'
    + '<div class="r-sec">Projects ('+state.projects.length+')</div>'
-   + '<table class="r-tbl"><thead><tr><th>ID</th><th>Project</th><th>Client</th><th>Type</th><th>Priority</th><th>Lead</th><th>Start</th><th>Target</th><th>Phase</th><th>Status</th><th>Prog.</th><th>Days</th><th>Issue Side</th></tr></thead><tbody>'
+   + '<table class="r-tbl"><thead><tr><th>ID</th><th>Project</th><th>Client</th><th>Type</th><th>Priority</th><th>Lead / Teams</th><th>Start</th><th>Target</th><th>Phase</th><th>Status</th><th>Prog.</th><th>Days</th><th>Issue Side</th></tr></thead><tbody>'
    + (projRows || '<tr><td colspan="13">No projects</td></tr>')
    + '</tbody></table>'
    + '<div class="r-sec">Issue Log ('+state.issues.length+')</div>'
@@ -798,22 +1477,38 @@ function buildReport(){
    + '</tbody></table>'
    + '<div class="r-foot"><span>'+esc(set.company)+' — internal status report</span><span>Generated from Project &amp; Support Tracker</span></div>';
 }
-document.getElementById('btnPdf').addEventListener('click', ()=>{
-  buildReport();
-  toast('Print dialog mein "Save as PDF" select karein');
-  setTimeout(()=>window.print(), 350);
-});
 
 /* ================= Init ================= */
 (async function init(){
+  DEF_HASH = await hashPass('admin','admin123');
   try{
-    const saved = await store.load();
+    const saved = await storeGet(KEY);
     if (saved && Array.isArray(saved.projects)){
-      state = { settings: Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), saved.settings||{}),
-                projects: saved.projects, issues: Array.isArray(saved.issues)?saved.issues:[] };
+      state = {
+        settings: Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), saved.settings||{}),
+        users: Array.isArray(saved.users) ? saved.users : [],
+        teams: Array.isArray(saved.teams) ? saved.teams : (saved.users ? [] : JSON.parse(JSON.stringify(SAMPLE_TEAMS))),
+        clients: Array.isArray(saved.clients) ? saved.clients : (saved.users ? [] : JSON.parse(JSON.stringify(SAMPLE_CLIENTS))),
+        projects: saved.projects,
+        issues: Array.isArray(saved.issues) ? saved.issues : [],
+        requests: Array.isArray(saved.requests) ? saved.requests : [],
+        activity: Array.isArray(saved.activity) ? saved.activity : []
+      };
+      state.projects.forEach(p=>{ if(!Array.isArray(p.assignedTeams)) p.assignedTeams = []; });
     }
-  }catch(e){ /* fall back to defaults */ }
-  render();
+  }catch(e){}
+  if (!state.users.length){
+    state.users = [{u:'admin', name:'Administrator', email:'', role:'Admin', team:'', active:true, hash:DEF_HASH}];
+    await storeSet(KEY, state);
+  }
+  try{
+    const sess = await storeGet(SKEY);
+    if (sess && sess.u){
+      const u = state.users.find(x=>x.u===sess.u);
+      if (u && u.active!==false) currentUser = u;
+    }
+  }catch(e){}
+  renderShell();
 })();
 </script>
 </body>
